@@ -2,8 +2,6 @@
 
 Первый этап. Модель процессов и требования. Редакция от 14.12.2026.
 
-Отчёт содержит восемь разделов и два приложения. Для редактирования доступны [Word DOCX](report/transport-stage1.docx) и [Word DOC](report/transport-stage1.doc). Для просмотра и печати — [PDF на 32 страницах](report/transport-stage1.pdf).
-
 ## Состав проекта
 
 1. [Классификация ИУС](01-classification.md)
@@ -15,7 +13,7 @@
 7. [Конституция проекта](.specify/memory/constitution.md)
 8. Материалы SDD — [8.1. Спецификация](specs/001-transport/spec.md), [8.2. Технический план](specs/001-transport/plan.md), [8.3. Задачи](specs/001-transport/tasks.md).
 
-Исходники PlantUML и векторные схемы находятся в [diagrams/](diagrams/). Порядок сборки приведён в разделе 2.
+Исходники PlantUML и векторные схемы находятся в [diagrams/](diagrams/).
 
 ## Версии и решения
 
