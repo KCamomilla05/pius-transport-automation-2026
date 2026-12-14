@@ -1,0 +1,75 @@
+@startuml
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #152E45
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #436579
+skinparam ArrowFontColor #1A4A60
+skinparam ArrowFontSize 14
+skinparam SwimlaneBorderColor #A9BDC6
+skinparam SwimlaneTitleFontColor #153C53
+skinparam SwimlaneTitleFontSize 16
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleBackgroundColor #E6EFF5
+skinparam activity {
+  BackgroundColor #F1F6FB
+  BorderColor #3E6A87
+  DiamondBackgroundColor #FFF2D4
+  DiamondBorderColor #B28739
+  DiamondFontColor #37312D
+  DiamondFontSize 14
+  BarColor #346575
+  StartColor #126D69
+  EndColor #153C53
+}
+|Водитель|
+|Механик|
+|Менеджер по ТО и ремонту|
+|ИУС|
+|Бухгалтерия|
+|Менеджер по транспорту|
+|Руководитель отдела|
+|ИУС|
+start
+fork
+  |Водитель|
+  :Сдать путевой лист, ГСМ,\nобщий и холостой пробег;
+  |Менеджер по ТО и ремонту|
+  :Проверить пробег и расход\nтоплива по норме;
+fork again
+  |Механик|
+  :Сдать данные о ТО,\nработах и материалах;
+  |Менеджер по ТО и ремонту|
+  :Проверить затраты,\nчасы и простой ТС;
+fork again
+  |Бухгалтерия|
+  :Передать начисления,\nоплаты и начальное сальдо;
+  |ИУС|
+  :Загрузить операции,\nсопоставить с рейсами ТК;
+  |Менеджер по транспорту|
+  :Проверить сроки, объём,\nтариф ТК и начисление;
+  if (Есть расхождения?) then (да)
+    :Зарегистрировать\nрасхождения;
+    |Бухгалтерия|
+    :Проверить операции,\nпередать уточнения;
+    |ИУС|
+    :Повторить сверку,\nсохранить результат;
+  endif
+end fork
+|ИУС|
+:Обновить учёт расходов, часов\nи взаиморасчётов за период;
+|Руководитель отдела|
+:Выбрать отчёт\nи период или дату;
+|ИУС|
+:Сформировать выбранный отчёт по данным\nИУС и принятым строкам Excel из P1;
+note left
+  1. Ведомость взаиморасчётов с ТК
+  2. Список заказов за период
+  3. Объём перевозок по типам ТС
+  4. План перевозок на дату
+end note
+|Руководитель отдела|
+#D9F2EB:Получить отчёт,\nпроверить итоги;
+stop
+@enduml

@@ -1,0 +1,100 @@
+@startuml
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #152E45
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #436579
+skinparam ArrowFontColor #1A4A60
+skinparam ArrowFontSize 14
+skinparam SwimlaneBorderColor #A9BDC6
+skinparam SwimlaneTitleFontColor #153C53
+skinparam SwimlaneTitleFontSize 16
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleBackgroundColor #E6EFF5
+skinparam activity {
+  BackgroundColor #F1F6FB
+  BorderColor #3E6A87
+  DiamondBackgroundColor #FFF2D4
+  DiamondBorderColor #B28739
+  DiamondFontColor #37312D
+  DiamondFontSize 14
+  BarColor #346575
+  StartColor #126D69
+  EndColor #153C53
+}
+|Менеджер по транспорту|
+|ИУС|
+|Сторонняя ТК|
+|Водитель|
+|Клиент / Поставщик / Склад|
+|Менеджер по транспорту|
+start
+:Выбрать рейс\nутверждённого плана;
+|ИУС|
+if (Внешний рейс?) then (да)
+  :Передать задание ТК;
+  |Сторонняя ТК|
+  :Сообщить решение;
+  |ИУС|
+  if (ТК отказалась?) then (да)
+    #FDEDE7:Записать отказ, вернуть\nзаказы в P1;
+    stop
+  else (нет)
+    :Зафиксировать приём;
+  endif
+  |Сторонняя ТК|
+  :Выдать задание водителю;
+else (нет)
+  |ИУС|
+  :Выдать задание\nсвоему водителю;
+endif
+|Водитель|
+:Выехать, сообщить о старте;
+|ИУС|
+:Зафиксировать статус\n«В пути» и время выезда;
+|Водитель|
+repeat
+  :Сообщить о прибытии\nили отклонении;
+  |Менеджер по транспорту|
+  :Записать сообщение,\nпроверить статус;
+  if (Рейс нужно прервать?) then (да)
+    |ИУС|
+    #FDEDE7:Зафиксировать прерывание,\nвернуть в P1 остаток заданий;
+    if (Есть выполненные визиты?) then (нет)
+      :Передать в P3 данные о пробеге\nи времени без факта доставки;
+      stop
+    else (да)
+      :Сохранить факты и документы\nпо пройденным точкам;
+    endif
+  else (нет)
+    |Водитель|
+    :Приступить к погрузке\nили выгрузке;
+    |Клиент / Поставщик / Склад|
+    :Принять или выдать груз,\nподписать документы;
+    |Водитель|
+    :Передать время, массу\nгруза и документы;
+    |ИУС|
+    :Записать время, массу груза\nи статус точки;
+  endif
+  |ИУС|
+repeat while (Рейс продолжается и есть ещё точки?) is (да) not (нет)
+|Менеджер по транспорту|
+:Сверить документы по всем\nвыполненным визитам;
+while (Есть замечания?) is (да)
+  :Вернуть на исправление;
+  |Водитель|
+  :Передать исправления;
+  |Менеджер по транспорту|
+  :Повторить проверку;
+endwhile (нет)
+:Подтвердить комплект;
+|ИУС|
+if (Рейс прерван?) then (да)
+  #D9F2EB:Закрыть выполненную часть,\nсохранить статус «Прерван»;
+else (нет)
+  #D9F2EB:Закрыть рейс полностью;
+endif
+:Передать в P3 подтверждённые\nданные выполненных визитов;
+stop
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #152E45
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ArrowColor #436579
+skinparam ArrowFontColor #1A4A60
+skinparam ArrowFontSize 14
+skinparam SwimlaneBorderColor #A9BDC6
+skinparam SwimlaneTitleFontColor #153C53
+skinparam SwimlaneTitleFontSize 16
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleBackgroundColor #E6EFF5
+skinparam activity {
+  BackgroundColor #F1F6FB
+  BorderColor #3E6A87
+  DiamondBackgroundColor #FFF2D4
+  DiamondBorderColor #B28739
+  DiamondFontColor #37312D
+  DiamondFontSize 14
+  BarColor #346575
+  StartColor #126D69
+  EndColor #153C53
+}
+|Отдел снабжения|
+|Отдел сбыта|
+|ИУС|
+|Менеджер по планированию|
+|ИУС|
+start
+fork
+  |Отдел снабжения|
+  :Загрузить Excel\nс заявками на забор груза;
+fork again
+  |Отдел сбыта|
+  :Загрузить Excel с заказами\nклиентов и складами;
+end fork
+|ИУС|
+:Проверить строки, исключить\nдубли, вернуть ошибки источникам;
+:Собрать принятые заявки,\nдоступные ТС и смены водителей;
+if (Рекомендации включены?) then (да)
+  :Получить от ИИ-решателя\nвариант загрузки и маршрутов;
+else (нет)
+  :Открыть форму ручного плана;
+endif
+repeat
+|Менеджер по планированию|
+:Составить или уточнить план,\nвыбрать свой транспорт или ТК;
+|ИУС|
+:Проверить доступность, окна,\nмассу, объём, габариты\nи условия на каждом участке;
+:Подсчитать городские точки\nза рабочий день по ТС и водителю;
+:Показать результат проверки,\nблокировать план с нарушениями;
+repeat while (Более 14 точек или иное нарушение?) is (да) not (нет)
+|Менеджер по планированию|
+if (Утвердить эту версию?) then (да)
+  :Утвердить план;
+  |ИУС|
+  #D9F2EB:Записать автора, время и версию,\nразрешить выдачу рейсов в P2;
+  stop
+else (нет)
+  |Менеджер по планированию|
+  :Оставить план в черновиках;
+  stop
+endif
+@enduml

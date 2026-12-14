@@ -1,0 +1,64 @@
+@startuml
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontColor #18364A
+skinparam defaultFontSize 15
+skinparam ArrowColor #446D7C
+skinparam linetype ortho
+skinparam nodesep 33
+skinparam ranksep 37
+skinparam class {
+ BackgroundColor #F1F6FA
+ BorderColor #597F92
+ HeaderBackgroundColor #DFECEE
+}
+entity "Версия плана" as ver {
+ plan_version
+}
+entity "Рейс" as trip {
+ trip
+}
+entity "Назначение рейса" as assigned {
+ trip_plan
+}
+entity "Транспортное средство" as vehicle {
+ vehicle
+}
+entity "Водитель" as driver {
+ driver
+}
+entity "Транспортная компания" as carrier {
+ carrier
+}
+entity "Визит в версии плана" as stop {
+ route_stop
+}
+entity "Путевой лист / ГСМ" as bill {
+ waybill
+ общий пробег, км
+ холостой пробег, км
+}
+entity "Операция по строке заказа" as storder {
+ stop_order
+}
+entity "Строка заказа" as item {
+ order_line
+ источник, строка Excel
+}
+entity "Заказ" as order {
+ transport_order
+}
+ver ||-down-o{ assigned
+trip ||-down-o{ assigned
+vehicle ||-down-o{ assigned
+driver ||-down-o{ assigned
+carrier |o-down-o{ assigned
+assigned ||-down-o{ stop
+trip ||-left-o{ bill
+stop ||-down-o{ storder
+item ||-down-o{ storder
+order ||-down-o{ item
+@enduml
