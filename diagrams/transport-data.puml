@@ -23,11 +23,12 @@ entity "Рейс" as trip {
 }
 entity "Назначение рейса" as assigned {
  trip_plan
+ тип ТС и условия ТК
 }
-entity "Транспортное средство" as vehicle {
+entity "Собственное ТС" as vehicle {
  vehicle
 }
-entity "Водитель" as driver {
+entity "Свой водитель" as driver {
  driver
 }
 entity "Транспортная компания" as carrier {
@@ -53,8 +54,8 @@ entity "Заказ" as order {
 }
 ver ||-down-o{ assigned
 trip ||-down-o{ assigned
-vehicle ||-down-o{ assigned
-driver ||-down-o{ assigned
+vehicle |o-down-o{ assigned
+driver |o-down-o{ assigned
 carrier |o-down-o{ assigned
 assigned ||-down-o{ stop
 trip ||-left-o{ bill
