@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+logs/
+runs/
+**/__pycache__/
+.pytest_cache/
+.venv/
+.git/
+
+**/*.xlsx
+data/fleet_and_matrix.json
+**/*.jsonl

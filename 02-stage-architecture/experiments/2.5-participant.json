@@ -1,0 +1,964 @@
+{
+  "actor": "participant",
+  "inputs": {
+    "supply_orders.xlsx": "50dc18fb4c5df2e36ff06d22b5d7e7b6579c6701bf62890456081f5a28a8665c",
+    "sales_orders.xlsx": "9f6e44c4d9692b3e9029fca27e7b64974f773129278379bcd28d2952506695c2",
+    "fleet_and_matrix.json": "3baa1932a74ce86996ed9e981df600b170b60e52b94946c1100f51e06593d5ea"
+  },
+  "runs": [
+    {
+      "active_ms": 152946,
+      "actor": "participant",
+      "mode": "A",
+      "pair": 1,
+      "review_ms": {
+        "sales-З-08-1": 61851,
+        "sales-З-09-1": 22410,
+        "sales-З-10-1": 13922,
+        "sales-З-11-1": 27084,
+        "sales-З-13-1": 27679
+      },
+      "run_id": "run-fce25fe39d9b4b31b5d85365897227bf",
+      "status": "pending",
+      "step": 1,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 155601,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "defer",
+        "sales-З-09-1": "defer",
+        "sales-З-10-1": "defer",
+        "sales-З-11-1": "correct",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": null,
+        "sales-З-09-1": null,
+        "sales-З-10-1": null,
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 0,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1"
+      ],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1214,
+      "accepted": 11,
+      "assigned": 10,
+      "assigned_kg": 3000,
+      "cost_kopecks": 1008000,
+      "issues": 0,
+      "semantic_input": "f111899230e6d8ade79a482fc95e8580fe1214a191e586cd01eaf9d6fe40f26c",
+      "route_facts": "6d4e92013f8388366d76b47a780cf4d4f0d01a6fb5437b1cdbe90fafde15a483",
+      "report_sha256": "332f3c3917533455fb0c98139d9f5251e7adbceed7256dcf723b7e69ef10b7a1",
+      "events": 63
+    },
+    {
+      "active_ms": 285283,
+      "actor": "participant",
+      "mode": "B",
+      "pair": 1,
+      "review_ms": {
+        "sales-З-08-1": 85450,
+        "sales-З-09-1": 46996,
+        "sales-З-10-1": 47483,
+        "sales-З-11-1": 90774,
+        "sales-З-13-1": 14580
+      },
+      "run_id": "run-5d5a6a8cae5d4416998f9c3b125cde95",
+      "status": "pending",
+      "step": 2,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 313359,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "correct",
+        "sales-З-10-1": "correct",
+        "sales-З-11-1": "correct",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 600
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1140,
+            "start_min": 900
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1320,
+            "start_min": 960
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 3,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1"
+      ],
+      "llm_calls": 5,
+      "llm_ms": 25288,
+      "prompt_tokens": 1582,
+      "answer_tokens": 216,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ]
+          ],
+          "duration_ms": 11593,
+          "load_duration_ns": 3044551200,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 1950,
+          "load_duration_ns": 8861700,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 4713,
+          "load_duration_ns": 10431200,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 4488,
+          "load_duration_ns": 7873500,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2544,
+          "load_duration_ns": 8948700,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1571,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "049bb906eb3fdda855a0eb0d414a70ac474fff06ce3137180d31978d6210510f",
+      "route_facts": "a86307c993fb54119e3b6bff37beb6952290eb0bc6450cdea1743276f35d05bc",
+      "report_sha256": "239363b43acd7da1dedd834a4db2ecd5bb2d0c29ca2140f0d8ae0eb7c62ff712",
+      "events": 68
+    },
+    {
+      "active_ms": 139305,
+      "actor": "participant",
+      "mode": "B",
+      "pair": 2,
+      "review_ms": {
+        "sales-З-08-1": 62083,
+        "sales-З-09-1": 24421,
+        "sales-З-10-1": 26843,
+        "sales-З-11-1": 17443,
+        "sales-З-13-1": 8515
+      },
+      "run_id": "run-d2a905f3e97f4df5a65dc7eac6028df0",
+      "status": "pending",
+      "step": 3,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 162541,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "correct",
+        "sales-З-10-1": "correct",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "defer"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 600
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1140,
+            "start_min": 900
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1320,
+            "start_min": 960
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": null
+      },
+      "changed_rows": 3,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1",
+        "sales-З-13-1"
+      ],
+      "llm_calls": 5,
+      "llm_ms": 20593,
+      "prompt_tokens": 1582,
+      "answer_tokens": 245,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "duration_ms": 6697,
+          "load_duration_ns": 11987000,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              },
+              {
+                "type": "equipment",
+                "evidence": "гидроборт",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 1944,
+          "load_duration_ns": 9298300,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 4773,
+          "load_duration_ns": 9250900,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 4789,
+          "load_duration_ns": 10554300,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2390,
+          "load_duration_ns": 8930000,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1233,
+      "accepted": 13,
+      "assigned": 12,
+      "assigned_kg": 4700,
+      "cost_kopecks": 1076000,
+      "issues": 0,
+      "semantic_input": "a1b1b420974c052a78501f3e93d16a3d1b344b276dba7219312b3ff1d7aea101",
+      "route_facts": "75689912af3353a1bf89a9e567eb6e3d428360a01ccaadae02fd31ba25cc32a3",
+      "report_sha256": "21e4e56417f15ed91c59d7e58688377be48fded9abffd748579d49535e95069d",
+      "events": 68
+    },
+    {
+      "active_ms": 76468,
+      "actor": "participant",
+      "mode": "A",
+      "pair": 2,
+      "review_ms": {
+        "sales-З-08-1": 27107,
+        "sales-З-09-1": 17860,
+        "sales-З-10-1": 13461,
+        "sales-З-11-1": 6450,
+        "sales-З-13-1": 11590
+      },
+      "run_id": "run-ad6d66329d0c4a7ba34e3902d109cef7",
+      "status": "pending",
+      "step": 4,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 79069,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "correct",
+        "sales-З-10-1": "correct",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "defer"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 600
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1140,
+            "start_min": 900
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1320,
+            "start_min": 960
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": null
+      },
+      "changed_rows": 3,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1",
+        "sales-З-13-1"
+      ],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1232,
+      "accepted": 13,
+      "assigned": 12,
+      "assigned_kg": 4700,
+      "cost_kopecks": 1076000,
+      "issues": 0,
+      "semantic_input": "a1b1b420974c052a78501f3e93d16a3d1b344b276dba7219312b3ff1d7aea101",
+      "route_facts": "75689912af3353a1bf89a9e567eb6e3d428360a01ccaadae02fd31ba25cc32a3",
+      "report_sha256": "1684d2f379e9275b068c96eb284ac51ec9752e11ce706861d2eb5c12d7aa599a",
+      "events": 63
+    },
+    {
+      "active_ms": 53802,
+      "actor": "participant",
+      "mode": "A",
+      "pair": 3,
+      "review_ms": {
+        "sales-З-08-1": 16018,
+        "sales-З-09-1": 13891,
+        "sales-З-10-1": 16373,
+        "sales-З-11-1": 3182,
+        "sales-З-13-1": 4338
+      },
+      "run_id": "run-9c62164444a14d0c84253b12ab4dbd40",
+      "status": "pending",
+      "step": 5,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 56531,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "correct",
+        "sales-З-10-1": "correct",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 600
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1140,
+            "start_min": 900
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1320,
+            "start_min": 960
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 3,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1"
+      ],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1414,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "049bb906eb3fdda855a0eb0d414a70ac474fff06ce3137180d31978d6210510f",
+      "route_facts": "a86307c993fb54119e3b6bff37beb6952290eb0bc6450cdea1743276f35d05bc",
+      "report_sha256": "cb02c3672618704fc6becd20130eee39bd316bed1d48e87061b344fda487254c",
+      "events": 63
+    },
+    {
+      "active_ms": 96393,
+      "actor": "participant",
+      "mode": "B",
+      "pair": 3,
+      "review_ms": {
+        "sales-З-08-1": 41627,
+        "sales-З-09-1": 18609,
+        "sales-З-10-1": 22053,
+        "sales-З-11-1": 8202,
+        "sales-З-13-1": 5902
+      },
+      "run_id": "run-722bf371c09542419011c60fe11d8672",
+      "status": "pending",
+      "step": 6,
+      "trial": "trial-0ed6609ef2cd4946b11705b63a88fe9b",
+      "wall_ms": 119974,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "correct",
+        "sales-З-10-1": "correct",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 600
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1140,
+            "start_min": 900
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 1320,
+            "start_min": 960
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 3,
+      "deviations": [
+        "sales-З-08-1",
+        "sales-З-09-1",
+        "sales-З-10-1"
+      ],
+      "llm_calls": 5,
+      "llm_ms": 20592,
+      "prompt_tokens": 1582,
+      "answer_tokens": 245,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "duration_ms": 6772,
+          "load_duration_ns": 12671300,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              },
+              {
+                "type": "equipment",
+                "evidence": "гидроборт",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 1938,
+          "load_duration_ns": 8600200,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 4917,
+          "load_duration_ns": 9617700,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 4461,
+          "load_duration_ns": 8517400,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2504,
+          "load_duration_ns": 12259100,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1549,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "049bb906eb3fdda855a0eb0d414a70ac474fff06ce3137180d31978d6210510f",
+      "route_facts": "a86307c993fb54119e3b6bff37beb6952290eb0bc6450cdea1743276f35d05bc",
+      "report_sha256": "edc99ffc4e1f14dd1da07bed20591844729d5d84452cdb5f00a05f6c8b456054",
+      "events": 68
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "same_inputs": false,
+      "same_routes": false,
+      "matches_control": false,
+      "comparable": false,
+      "active_delta_ms": 132337,
+      "wall_delta_ms": 157758
+    },
+    {
+      "pair": 2,
+      "same_inputs": true,
+      "same_routes": true,
+      "matches_control": false,
+      "comparable": false,
+      "active_delta_ms": 62837,
+      "wall_delta_ms": 83472
+    },
+    {
+      "pair": 3,
+      "same_inputs": true,
+      "same_routes": true,
+      "matches_control": false,
+      "comparable": false,
+      "active_delta_ms": 42591,
+      "wall_delta_ms": 63443
+    }
+  ],
+  "comparable_pairs": 0,
+  "active_delta_median_ms": null,
+  "wall_delta_median_ms": null
+}

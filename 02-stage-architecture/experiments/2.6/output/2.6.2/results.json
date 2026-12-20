@@ -1,0 +1,2594 @@
+{
+  "series": "ai02-ef9ff47486984e9181b750261aa91450",
+  "metadata": {
+    "started": "2026-12-20T13:40:01.283+00:00",
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.24",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 2048,
+      "num_predict": 256
+    },
+    "contract": "AI-02/1.3",
+    "reference_sha256": "b6ed5e50279192c795b38bb40fec8051efa309ae057b64cc0469d7825162be85",
+    "inputs": {
+      "supply_orders.xlsx": "396444cea9feff50b31973efb80f5c1320d0154d82875641c3aa4a09712b94a2",
+      "sales_orders.xlsx": "327b26c8821fb94c70482568486fb2d2959bab0f581b22321a1ccf73f2098e68",
+      "fleet_and_matrix.json": "9ae0bbe234473c6b9afcb5a55bb036614da577e9c897b10de619ef4a4476c8aa"
+    },
+    "batch_size": 10,
+    "batch_limit_s": 180,
+    "request_limit_s": 60,
+    "source_sha256": {
+      "harness/ai-02.txt": "ea1384c7b5dd2df6173f09c51d63988d42855531a7169733427b34a9a0dd065d",
+      "harness/extraction.py": "35ebfabcdcc9cfe05648264cf17452cf1f49ed7ddf71315f0cc2d9838661bb90",
+      "harness/normalize.py": "37780e54d2f556ecb0c3ad3963ed78a880511fe26fb2f9d907fc202f02a140b6",
+      "harness/pipeline.py": "3ea183de8237a0f5c0dd6fc8acaca191aa687b8c3c332ed7d27f801325f5d804",
+      "../mcp-servers/ai-02-extraction.schema.json": "5a5204a469637353f32bcc263d3ac17b1fcbb696424d3e2df4d96cb21413ae89"
+    }
+  },
+  "finished": "2026-12-20T13:51:14.032+00:00",
+  "elapsed_ms": 672744,
+  "batches": [
+    {
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "offset": 0,
+      "records": {
+        "supply-З-101-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 14869,
+          "eval_count": 94,
+          "facts": [
+            [
+              "window",
+              720,
+              840,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 3056975800,
+          "prompt_eval_count": 321,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 12:00 до 14:00\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"нужен гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U11",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 840,
+              "start_min": 720
+            }
+          }
+        },
+        "supply-З-102-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 4677,
+          "eval_count": 57,
+          "facts": [
+            [
+              "window",
+              675,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 9309800,
+          "prompt_eval_count": 309,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Только после 11:15\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U12",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 1050,
+              "start_min": 676
+            }
+          }
+        },
+        "supply-З-103-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 4846,
+          "eval_count": 57,
+          "facts": [
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 10542200,
+          "prompt_eval_count": 309,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Требуется рефрижератор.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U13",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 930,
+              "start_min": 570
+            }
+          }
+        },
+        "supply-З-104-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6673,
+          "eval_count": 65,
+          "facts": [
+            [
+              "window",
+              690,
+              795,
+              false
+            ]
+          ],
+          "item_id": "T04",
+          "load_duration": 8426900,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Окно с 11:30 до 13:15.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U14",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 3
+            },
+            "window": {
+              "end_min": 795,
+              "start_min": 690
+            }
+          }
+        },
+        "supply-З-105-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2558,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T05",
+          "load_duration": 17935000,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U15",
+          "suggested": null
+        },
+        "supply-З-106-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5838,
+          "eval_count": 56,
+          "facts": [],
+          "item_id": "T06",
+          "load_duration": 15639800,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 °C до +5 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U16",
+          "suggested": null
+        },
+        "supply-З-107-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 8811,
+          "eval_count": 90,
+          "facts": [
+            [
+              "window",
+              null,
+              870,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 14718900,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"До 14:30\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"обязателен гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U17",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 870,
+              "start_min": 450
+            }
+          }
+        },
+        "supply-З-108-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5680,
+          "eval_count": 56,
+          "facts": [
+            [
+              "window",
+              660,
+              780,
+              false
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 12378300,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 11 до 13\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U18",
+          "suggested": null
+        },
+        "supply-З-109-1": {
+          "codes": [
+            "UNSUPPORTED_VALUE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5194,
+          "eval_count": 53,
+          "facts": [],
+          "item_id": "T09",
+          "load_duration": 12193600,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"15:00\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U19",
+          "suggested": null
+        },
+        "supply-З-110-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6930,
+          "eval_count": 69,
+          "facts": [
+            [
+              "window",
+              740,
+              820,
+              false
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 14550300,
+          "prompt_eval_count": 325,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Машину ждём с 12:20 до 13:40\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U20",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "offset": 10,
+      "records": {
+        "supply-З-111-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 4991,
+          "eval_count": 49,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 12481700,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"гидроборт\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U21",
+          "suggested": null
+        },
+        "supply-З-112-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9254,
+          "eval_count": 95,
+          "facts": [
+            [
+              "window",
+              730,
+              null,
+              true
+            ],
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 13318300,
+          "prompt_eval_count": 319,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"После 12:10\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Нужен рефрижератор\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U22",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 990,
+              "start_min": 731
+            }
+          }
+        },
+        "supply-З-113-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2949,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T03",
+          "load_duration": 16066600,
+          "prompt_eval_count": 307,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U23",
+          "suggested": null
+        },
+        "supply-З-114-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5864,
+          "eval_count": 56,
+          "facts": [],
+          "item_id": "T04",
+          "load_duration": 16585800,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+4 °C до +8 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U24",
+          "suggested": null
+        },
+        "supply-З-115-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2529,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T05",
+          "load_duration": 13240400,
+          "prompt_eval_count": 306,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U25",
+          "suggested": null
+        },
+        "supply-З-116-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2568,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T06",
+          "load_duration": 16121000,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U26",
+          "suggested": null
+        },
+        "supply-З-117-1": {
+          "codes": [
+            "UNSUPPORTED_VALUE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6095,
+          "eval_count": 59,
+          "facts": [],
+          "item_id": "T07",
+          "load_duration": 12584100,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"Нужен гидроборт и рефрижератор.\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U27",
+          "suggested": null
+        },
+        "supply-З-118-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9170,
+          "eval_count": 93,
+          "facts": [
+            [
+              "window",
+              670,
+              860,
+              false
+            ],
+            [
+              "temperature",
+              2,
+              6
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 13814800,
+          "prompt_eval_count": 328,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 11:10 до 14:20\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 до +6 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U28",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 860,
+              "start_min": 670
+            }
+          }
+        },
+        "supply-З-119-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2723,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T09",
+          "load_duration": 18562300,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U29",
+          "suggested": null
+        },
+        "supply-З-120-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2709,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T10",
+          "load_duration": 18127100,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U30",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "offset": 20,
+      "records": {
+        "supply-З-121-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6054,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              750,
+              840,
+              false
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 11541000,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 12:30 до 14.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U31",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 840,
+              "start_min": 750
+            }
+          }
+        },
+        "supply-З-122-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9857,
+          "eval_count": 101,
+          "facts": [],
+          "item_id": "T02",
+          "load_duration": 10648000,
+          "prompt_eval_count": 323,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"temperature\", \"evidence\": \"+1 °C\", \"confidence\": 1.0 },\n    { \"type\": \"temperature\", \"evidence\": \"+5 °C\", \"confidence\": 1.0 },\n    { \"type\": \"equipment\", \"evidence\": \"рефрижератор\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U32",
+          "suggested": null
+        },
+        "supply-З-123-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5913,
+          "eval_count": 58,
+          "facts": [
+            [
+              "window",
+              null,
+              735,
+              false
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 10624000,
+          "prompt_eval_count": 319,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Забор до 12:15\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U33",
+          "suggested": null
+        },
+        "supply-З-124-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2662,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T04",
+          "load_duration": 12458900,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U34",
+          "suggested": null
+        },
+        "supply-З-125-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5854,
+          "eval_count": 57,
+          "facts": [
+            [
+              "window",
+              645,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 16694200,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"После 10:45\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U35",
+          "suggested": null
+        },
+        "supply-З-126-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5642,
+          "eval_count": 53,
+          "facts": [
+            [
+              "window",
+              720,
+              900,
+              false
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 11621500,
+          "prompt_eval_count": 322,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"window\", \"evidence\": \"С 12 до 15\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U36",
+          "suggested": null
+        },
+        "supply-З-127-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5597,
+          "eval_count": 56,
+          "facts": [
+            [
+              "temperature",
+              2,
+              6
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 14307200,
+          "prompt_eval_count": 310,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 °C до +6 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U37",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 840,
+              "start_min": 510
+            }
+          }
+        },
+        "supply-З-128-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2618,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T08",
+          "load_duration": 12721300,
+          "prompt_eval_count": 313,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U38",
+          "suggested": null
+        },
+        "supply-З-129-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6755,
+          "eval_count": 65,
+          "facts": [
+            [
+              "window",
+              785,
+              875,
+              false
+            ]
+          ],
+          "item_id": "T09",
+          "load_duration": 15009600,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Окно с 13:05 до 14:35.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U39",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 875,
+              "start_min": 785
+            }
+          }
+        },
+        "supply-З-130-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 5945,
+          "eval_count": 55,
+          "facts": [],
+          "item_id": "T10",
+          "load_duration": 13322400,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 8 до 10\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U40",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "offset": 30,
+      "records": {
+        "supply-З-131-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6307,
+          "eval_count": 59,
+          "facts": [
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 11400100,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Рефрижератор обязателен.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U41",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 8,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1065,
+              "start_min": 630
+            }
+          }
+        },
+        "supply-З-132-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6017,
+          "eval_count": 57,
+          "facts": [
+            [
+              "window",
+              720,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 14195600,
+          "prompt_eval_count": 309,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"После 12:00\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U42",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 930,
+              "start_min": 721
+            }
+          }
+        },
+        "supply-З-133-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6537,
+          "eval_count": 62,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 17086700,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Понадобится машина с гидробортом.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U43",
+          "suggested": null
+        },
+        "supply-З-134-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6223,
+          "eval_count": 60,
+          "facts": [],
+          "item_id": "T04",
+          "load_duration": 14043200,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"температура от 0 до +4 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U44",
+          "suggested": null
+        },
+        "supply-З-135-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6696,
+          "eval_count": 62,
+          "facts": [
+            [
+              "window",
+              680,
+              830,
+              false
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 11647600,
+          "prompt_eval_count": 322,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"с 11:20 до 13:50\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U45",
+          "suggested": null
+        },
+        "supply-З-136-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2832,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T06",
+          "load_duration": 17263000,
+          "prompt_eval_count": 313,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U46",
+          "suggested": null
+        },
+        "supply-З-137-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9116,
+          "eval_count": 89,
+          "facts": [
+            [
+              "equipment",
+              "refrigerator"
+            ],
+            [
+              "window",
+              null,
+              920,
+              false
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 15577200,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Нужен рефрижератор\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"window\",\n      \"evidence\": \"до 15:20\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U47",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 3
+            },
+            "window": {
+              "end_min": 920,
+              "start_min": 480
+            }
+          }
+        },
+        "supply-З-138-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2816,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T08",
+          "load_duration": 14745300,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "supply_orders.xlsx/Orders/U48",
+          "suggested": null
+        },
+        "supply-З-139-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6835,
+          "eval_count": 65,
+          "facts": [],
+          "item_id": "T09",
+          "load_duration": 12083500,
+          "prompt_eval_count": 321,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Отгрузка с 12:00 до 13:30\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U49",
+          "suggested": null
+        },
+        "supply-З-140-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9360,
+          "eval_count": 88,
+          "facts": [
+            [
+              "window",
+              690,
+              null,
+              true
+            ],
+            [
+              "temperature",
+              2,
+              7
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 16696400,
+          "prompt_eval_count": 323,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"После 11:30\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 до +7 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "supply_orders.xlsx/Orders/U50",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 960,
+              "start_min": 691
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "offset": 40,
+      "records": {
+        "sales-З-141-1": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6433,
+          "eval_count": 60,
+          "facts": [
+            [
+              "window",
+              900,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 13345600,
+          "prompt_eval_count": 312,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем только после 15:00\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U11",
+          "suggested": null
+        },
+        "sales-З-142-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7229,
+          "eval_count": 66,
+          "facts": [
+            [
+              "window",
+              720,
+              930,
+              false
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 14222400,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка с 12:00 до 15:30\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U12",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 930,
+              "start_min": 720
+            }
+          }
+        },
+        "sales-З-143-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6456,
+          "eval_count": 59,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 13803600,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Для разгрузки нужен гидроборт.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U13",
+          "suggested": null
+        },
+        "sales-З-144-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10247,
+          "eval_count": 94,
+          "facts": [
+            [
+              "window",
+              null,
+              850,
+              false
+            ],
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T04",
+          "load_duration": 16707400,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"До 14:10\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Нужен рефрижератор\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U14",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 850,
+              "start_min": 510
+            }
+          }
+        },
+        "sales-З-145-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7659,
+          "eval_count": 60,
+          "facts": [],
+          "item_id": "T05",
+          "load_duration": 16175600,
+          "prompt_eval_count": 320,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить ближе к вечеру\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U15",
+          "suggested": null
+        },
+        "sales-З-146-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7090,
+          "eval_count": 56,
+          "facts": [
+            [
+              "temperature",
+              1,
+              5
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 18580400,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+1 °C до +5 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U16",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 960,
+              "start_min": 600
+            }
+          }
+        },
+        "sales-З-147-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10783,
+          "eval_count": 95,
+          "facts": [
+            [
+              "window",
+              780,
+              null,
+              true
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 16485700,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить после 13:00\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"нужен гидроборт\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U17",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1050,
+              "start_min": 781
+            }
+          }
+        },
+        "sales-З-148-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7399,
+          "eval_count": 65,
+          "facts": [
+            [
+              "window",
+              855,
+              945,
+              false
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 15151200,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём с 14:15 до 15:45.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U18",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 945,
+              "start_min": 855
+            }
+          }
+        },
+        "sales-З-149-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2918,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T09",
+          "load_duration": 15568000,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U19",
+          "suggested": null
+        },
+        "sales-З-150-1": {
+          "codes": [
+            "TEMPERATURE_CONFLICT"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6680,
+          "eval_count": 58,
+          "facts": [
+            [
+              "temperature",
+              -18,
+              -12
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 15947600,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"от −18 до −12 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U20",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "offset": 50,
+      "records": {
+        "sales-З-151-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 11359,
+          "eval_count": 94,
+          "facts": [
+            [
+              "window",
+              690,
+              810,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 12437600,
+          "prompt_eval_count": 322,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 11:30 до 13:30\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Нужен гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U21",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 3
+            },
+            "window": {
+              "end_min": 810,
+              "start_min": 690
+            }
+          }
+        },
+        "sales-З-152-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6871,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              730,
+              null,
+              false
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 17458000,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем с 12:10\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U22",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 930,
+              "start_min": 730
+            }
+          }
+        },
+        "sales-З-153-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6643,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              null,
+              900,
+              false
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 18599000,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить до 15:00\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U23",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 900,
+              "start_min": 660
+            }
+          }
+        },
+        "sales-З-154-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2838,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T04",
+          "load_duration": 13296900,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U24",
+          "suggested": null
+        },
+        "sales-З-155-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 8549,
+          "eval_count": 77,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ],
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 12953500,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"гидроборт\", \"confidence\": 1.0 },\n    { \"type\": \"equipment\", \"evidence\": \"рефрижератор\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U25",
+          "suggested": {
+            "equipment": [
+              "liftgate",
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1080,
+              "start_min": 540
+            }
+          }
+        },
+        "sales-З-156-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 11034,
+          "eval_count": 97,
+          "facts": [
+            [
+              "window",
+              780,
+              870,
+              false
+            ],
+            [
+              "temperature",
+              3,
+              7
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 15798400,
+          "prompt_eval_count": 328,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём с 13 до 14:30\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"температура от +3 до +7 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U26",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 3
+            },
+            "window": {
+              "end_min": 870,
+              "start_min": 780
+            }
+          }
+        },
+        "sales-З-157-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6654,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              760,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 15014200,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём только после 12:40\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U27",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 8,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1050,
+              "start_min": 761
+            }
+          }
+        },
+        "sales-З-158-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2947,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T08",
+          "load_duration": 14149000,
+          "prompt_eval_count": 313,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U28",
+          "suggested": null
+        },
+        "sales-З-159-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6456,
+          "eval_count": 56,
+          "facts": [
+            [
+              "temperature",
+              1,
+              6
+            ]
+          ],
+          "item_id": "T09",
+          "load_duration": 13877900,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"от +1 до +6 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U29",
+          "suggested": null
+        },
+        "sales-З-160-1": {
+          "codes": [
+            "UNSUPPORTED_VALUE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10259,
+          "eval_count": 91,
+          "facts": [],
+          "item_id": "T10",
+          "load_duration": 13170400,
+          "prompt_eval_count": 319,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем с 12 до 13\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"въезд со двора\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U30",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "offset": 60,
+      "records": {
+        "sales-З-161-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6136,
+          "eval_count": 51,
+          "facts": [
+            [
+              "window",
+              null,
+              960,
+              false
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 17132500,
+          "prompt_eval_count": 321,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"window\", \"evidence\": \"14 до 16\", \"confidence\": 0.9 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U31",
+          "suggested": null
+        },
+        "sales-З-162-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10090,
+          "eval_count": 91,
+          "facts": [
+            [
+              "window",
+              null,
+              820,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T02",
+          "load_duration": 12912500,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить до 13:40\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"нужен гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U32",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 820,
+              "start_min": 570
+            }
+          }
+        },
+        "sales-З-163-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2775,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T03",
+          "load_duration": 19147000,
+          "prompt_eval_count": 307,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U33",
+          "suggested": null
+        },
+        "sales-З-164-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7364,
+          "eval_count": 65,
+          "facts": [
+            [
+              "window",
+              705,
+              765,
+              false
+            ]
+          ],
+          "item_id": "T04",
+          "load_duration": 13416000,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Окно с 11:45 до 12:45.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U34",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 765,
+              "start_min": 705
+            }
+          }
+        },
+        "sales-З-165-1": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7410,
+          "eval_count": 65,
+          "facts": [
+            [
+              "window",
+              930,
+              1020,
+              false
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 15422500,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём с 15:30 до 17:00\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U35",
+          "suggested": null
+        },
+        "sales-З-166-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6306,
+          "eval_count": 56,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 13791000,
+          "prompt_eval_count": 308,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Гидроборт обязателен.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U36",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1065,
+              "start_min": 600
+            }
+          }
+        },
+        "sales-З-167-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10494,
+          "eval_count": 95,
+          "facts": [
+            [
+              "window",
+              875,
+              null,
+              true
+            ],
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 12511600,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Только после 14:35\",\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"требуется рефрижератор\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U37",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 8,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1080,
+              "start_min": 876
+            }
+          }
+        },
+        "sales-З-168-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6398,
+          "eval_count": 56,
+          "facts": [],
+          "item_id": "T08",
+          "load_duration": 16439400,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+3 °C до +6 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U38",
+          "suggested": null
+        },
+        "sales-З-169-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7603,
+          "eval_count": 66,
+          "facts": [
+            [
+              "window",
+              750,
+              900,
+              false
+            ]
+          ],
+          "item_id": "T09",
+          "load_duration": 16012300,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить с 12:30 до 15:00.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U39",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 4,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 900,
+              "start_min": 750
+            }
+          }
+        },
+        "sales-З-170-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 3395,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T10",
+          "load_duration": 20689900,
+          "prompt_eval_count": 309,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U40",
+          "suggested": null
+        }
+      }
+    },
+    {
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "offset": 70,
+      "records": {
+        "sales-З-171-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7105,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              705,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 16176800,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка после 11:45\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U41",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 990,
+              "start_min": 706
+            }
+          }
+        },
+        "sales-З-172-1": {
+          "codes": [
+            "UNSUPPORTED_VALUE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 12092,
+          "eval_count": 98,
+          "facts": [],
+          "item_id": "T02",
+          "load_duration": 14431200,
+          "prompt_eval_count": 328,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 12:15 до 14:45\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"рефрижератор и гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U42",
+          "suggested": null
+        },
+        "sales-З-173-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7198,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              null,
+              810,
+              false
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 15952400,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём только до 13:30\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U43",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 810,
+              "start_min": 495
+            }
+          }
+        },
+        "sales-З-174-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10197,
+          "eval_count": 86,
+          "facts": [
+            [
+              "temperature",
+              1,
+              6
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T04",
+          "load_duration": 14113400,
+          "prompt_eval_count": 316,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+1 до +6 °C\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Нужен гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U44",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 990,
+              "start_min": 570
+            }
+          }
+        },
+        "sales-З-175-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2965,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T05",
+          "load_duration": 14165000,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U45",
+          "suggested": null
+        },
+        "sales-З-176-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7808,
+          "eval_count": 68,
+          "facts": [
+            [
+              "window",
+              680,
+              770,
+              false
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 13953400,
+          "prompt_eval_count": 320,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Машину примут с 11:20 до 12:50.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U46",
+          "suggested": null
+        },
+        "sales-З-177-1": {
+          "codes": [
+            "UNSUPPORTED_VALUE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9279,
+          "eval_count": 78,
+          "facts": [],
+          "item_id": "T07",
+          "load_duration": 21897900,
+          "prompt_eval_count": 319,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"рефрижератор\", \"confidence\": 1.0 },\n    { \"type\": \"window\", \"evidence\": \"второго входа\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U47",
+          "suggested": null
+        },
+        "sales-З-178-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7190,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              null,
+              970,
+              false
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 15706600,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем до 16:10\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U48",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 4,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 970,
+              "start_min": 660
+            }
+          }
+        },
+        "sales-З-179-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7669,
+          "eval_count": 60,
+          "facts": [],
+          "item_id": "T09",
+          "load_duration": 14304700,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"температура от 0 до +2 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U49",
+          "suggested": null
+        },
+        "sales-З-180-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 11246,
+          "eval_count": 98,
+          "facts": [
+            [
+              "window",
+              800,
+              890,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 16790900,
+          "prompt_eval_count": 326,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка с 13:20 до 14:50\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Требуется гидроборт\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U50",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 890,
+              "start_min": 800
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "offset": 80,
+      "records": {
+        "sales-З-181-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6985,
+          "eval_count": 62,
+          "facts": [
+            [
+              "window",
+              735,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 14613100,
+          "prompt_eval_count": 312,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставить только после 12:15\",\n      \"confidence\": 1.0\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U51",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 3
+            },
+            "window": {
+              "end_min": 1020,
+              "start_min": 736
+            }
+          }
+        },
+        "sales-З-182-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 3065,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T02",
+          "load_duration": 20451400,
+          "prompt_eval_count": 313,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U52",
+          "suggested": null
+        },
+        "sales-З-183-1": {
+          "codes": [
+            "CONFIRM_CONDITIONS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6878,
+          "eval_count": 54,
+          "facts": [
+            [
+              "temperature",
+              2,
+              8
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 16692800,
+          "prompt_eval_count": 308,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 до +8 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U53",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 8,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 1080,
+              "start_min": 570
+            }
+          }
+        },
+        "sales-З-184-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6932,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              720,
+              900,
+              false
+            ]
+          ],
+          "item_id": "T04",
+          "load_duration": 15314600,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Приём с 12 до 15.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U54",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 900,
+              "start_min": 720
+            }
+          }
+        },
+        "sales-З-185-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7144,
+          "eval_count": 57,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 18113600,
+          "prompt_eval_count": 322,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"машина с гидробортом\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U55",
+          "suggested": null
+        },
+        "sales-З-186-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 3277,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T06",
+          "load_duration": 16213800,
+          "prompt_eval_count": 314,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U56",
+          "suggested": null
+        },
+        "sales-З-187-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 11692,
+          "eval_count": 98,
+          "facts": [
+            [
+              "window",
+              810,
+              930,
+              false
+            ],
+            [
+              "equipment",
+              "refrigerator"
+            ]
+          ],
+          "item_id": "T07",
+          "load_duration": 17752100,
+          "prompt_eval_count": 325,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 13:30 до 15:30\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"equipment\",\n      \"evidence\": \"Рефрижератор обязателен\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U57",
+          "suggested": {
+            "equipment": [
+              "refrigerator"
+            ],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 930,
+              "start_min": 810
+            }
+          }
+        },
+        "sales-З-188-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 9985,
+          "eval_count": 88,
+          "facts": [
+            [
+              "window",
+              840,
+              null,
+              true
+            ],
+            [
+              "temperature",
+              1,
+              5
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 15312400,
+          "prompt_eval_count": 323,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"После 14:00\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+1 до +5 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U58",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 5,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 1080,
+              "start_min": 841
+            }
+          }
+        },
+        "sales-З-189-1": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6821,
+          "eval_count": 60,
+          "facts": [
+            [
+              "window",
+              null,
+              630,
+              false
+            ]
+          ],
+          "item_id": "T09",
+          "load_duration": 15739900,
+          "prompt_eval_count": 312,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка только до 10:30\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U59",
+          "suggested": null
+        },
+        "sales-З-190-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 8143,
+          "eval_count": 66,
+          "facts": [
+            [
+              "window",
+              710,
+              850,
+              false
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 21440300,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем с 11:50 до 14:10.\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U60",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 1
+            },
+            "window": {
+              "end_min": 850,
+              "start_min": 710
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "offset": 90,
+      "records": {
+        "sales-З-191-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6039,
+          "eval_count": 49,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T01",
+          "load_duration": 13154700,
+          "prompt_eval_count": 315,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"гидроборт\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U61",
+          "suggested": null
+        },
+        "sales-З-192-1": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 12027,
+          "eval_count": 101,
+          "facts": [],
+          "item_id": "T02",
+          "load_duration": 13983100,
+          "prompt_eval_count": 324,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"temperature\", \"evidence\": \"+2 °C\", \"confidence\": 1.0 },\n    { \"type\": \"temperature\", \"evidence\": \"+8 °C\", \"confidence\": 1.0 },\n    { \"type\": \"equipment\", \"evidence\": \"рефрижератор\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U62",
+          "suggested": null
+        },
+        "sales-З-193-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6905,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              null,
+              885,
+              false
+            ]
+          ],
+          "item_id": "T03",
+          "load_duration": 19237800,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка до 14:45\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U63",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 6,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 885,
+              "start_min": 540
+            }
+          }
+        },
+        "sales-З-194-1": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 2799,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T04",
+          "load_duration": 15550600,
+          "prompt_eval_count": 309,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"ambiguous\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U64",
+          "suggested": null
+        },
+        "sales-З-195-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 6081,
+          "eval_count": 52,
+          "facts": [
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "item_id": "T05",
+          "load_duration": 17026300,
+          "prompt_eval_count": 317,
+          "raw_answer": "{\n  \"conditions\": [\n    { \"type\": \"equipment\", \"evidence\": \"Нужен гидроборт\", \"confidence\": 1.0 }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U65",
+          "suggested": null
+        },
+        "sales-З-196-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7580,
+          "eval_count": 66,
+          "facts": [
+            [
+              "window",
+              675,
+              825,
+              false
+            ]
+          ],
+          "item_id": "T06",
+          "load_duration": 17034100,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Доставка с 11:15 до 13:45\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U66",
+          "suggested": {
+            "equipment": [
+              "liftgate"
+            ],
+            "temperature": {
+              "max_c": 7,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 825,
+              "start_min": 675
+            }
+          }
+        },
+        "sales-З-197-1": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 3097,
+          "eval_count": 22,
+          "facts": [],
+          "item_id": "T07",
+          "load_duration": 15031600,
+          "prompt_eval_count": 318,
+          "raw_answer": "{\n  \"conditions\": [],\n  \"needs_review\": true,\n  \"reason\": \"instruction\"\n}",
+          "ref": "sales_orders.xlsx/Orders/U67",
+          "suggested": null
+        },
+        "sales-З-198-1": {
+          "codes": [
+            "INCOMPLETE"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7326,
+          "eval_count": 62,
+          "facts": [
+            [
+              "window",
+              860,
+              970,
+              false
+            ]
+          ],
+          "item_id": "T08",
+          "load_duration": 14219900,
+          "prompt_eval_count": 320,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 14:20 до 16:10\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U68",
+          "suggested": null
+        },
+        "sales-З-199-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 7177,
+          "eval_count": 59,
+          "facts": [
+            [
+              "window",
+              815,
+              null,
+              true
+            ]
+          ],
+          "item_id": "T09",
+          "load_duration": 14812600,
+          "prompt_eval_count": 311,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"Принимаем после 13:35\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U69",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 4,
+              "min_c": 0
+            },
+            "window": {
+              "end_min": 960,
+              "start_min": 816
+            }
+          }
+        },
+        "sales-З-200-1": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "contract": "AI-02/1.3",
+          "duration_ms": 10657,
+          "eval_count": 93,
+          "facts": [
+            [
+              "window",
+              760,
+              910,
+              false
+            ],
+            [
+              "temperature",
+              2,
+              8
+            ]
+          ],
+          "item_id": "T10",
+          "load_duration": 15698900,
+          "prompt_eval_count": 328,
+          "raw_answer": "{\n  \"conditions\": [\n    {\n      \"type\": \"window\",\n      \"evidence\": \"С 12:40 до 15:10\",\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"temperature\",\n      \"evidence\": \"+2 до +8 °C\",\n      \"confidence\": 1\n    }\n  ],\n  \"needs_review\": false,\n  \"reason\": null\n}",
+          "ref": "sales_orders.xlsx/Orders/U70",
+          "suggested": {
+            "equipment": [],
+            "temperature": {
+              "max_c": 8,
+              "min_c": 2
+            },
+            "window": {
+              "end_min": 910,
+              "start_min": 760
+            }
+          }
+        }
+      }
+    }
+  ]
+}

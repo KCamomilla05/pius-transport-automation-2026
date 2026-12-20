@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "window",
+              "temperature",
+              "equipment"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "type",
+          "evidence",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "reason": {
+      "enum": [
+        "ambiguous",
+        "instruction",
+        null
+      ]
+    }
+  },
+  "required": [
+    "conditions",
+    "needs_review",
+    "reason"
+  ],
+  "additionalProperties": false
+}

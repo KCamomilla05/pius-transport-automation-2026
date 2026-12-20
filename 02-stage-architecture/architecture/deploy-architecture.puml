@@ -1,0 +1,111 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam dpi 168
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam wrapWidth 450
+skinparam defaultTextAlignment center
+skinparam nodesep 40
+skinparam ranksep 46
+hide stereotype
+<style>
+  root {
+    FontSize 15
+    FontColor #15324B
+    LineColor #56738C
+    LineThickness 1.25
+    BackgroundColor #FFFFFF
+    RoundCorner 10
+  }
+  rectangle {
+    BackgroundColor #F0F6FB
+  }
+  component {
+    BackgroundColor #F0F6FB
+  }
+  node {
+    BackgroundColor #F0F6FB
+  }
+  title {
+    FontColor #122D48
+    FontSize 21
+    FontStyle bold
+    HorizontalAlignment center
+    LineColor transparent
+    BackgroundColor transparent
+    Margin 16
+  }
+  arrow {
+    FontColor #264962
+    FontSize 14
+    LineColor #41657D
+    LineThickness 1.3
+  }
+  package {
+    BackgroundColor #F8FAFC
+    LineColor #A5B8C6
+    FontColor #254963
+    FontSize 16
+    FontStyle bold
+  }
+  .app {
+    BackgroundColor #F0F6FB
+    LineColor #56738C
+  }
+  .source {
+    BackgroundColor #F6F7F9
+    LineColor #8094A4
+  }
+  .data {
+    BackgroundColor #E1EEF9
+    LineColor #3872A2
+  }
+  .ai {
+    BackgroundColor #E3F5F1
+    LineColor #168276
+    FontColor #10544D
+  }
+  .gate {
+    BackgroundColor #FFF2DA
+    LineColor #B4802B
+    FontColor #674713
+  }
+</style>
+title 03   /   Программно-техническая архитектура ИУС
+
+node "**Веб-клиент  ·  React / TypeScript**\nРуководитель отдела, менеджеры\nи механики" as web <<source>>
+node "**Водитель компании**\nМобильный клиент" as mobile <<source>>
+rectangle "**Внешние участники**\nСнабжение, сбыт, бухгалтерия, ТК\nФайлы и сообщения" as external <<source>>
+
+node "**Сервер приложений  ·  Python / FastAPI**\nМодули М1–М4, права доступа,\nадаптеры и локальная эвристика" as api <<app>>
+node "**AI-VRP  ·  Контейнер Sandbox**\nHarness, адаптер LLM и MCP-клиент" as box <<ai>>
+node "**Языковая модель**\nТолько извлечение условий" as model <<ai>>
+box <--> model : ограниченный канал\nтекст / типизированные условия
+node "**AI-VRP  ·  Служба VRP**\nrouting_solve / OR-Tools" as solve <<ai>>
+
+database "**Сервер БД  ·  PostgreSQL**\nОсновной экземпляр\nОперации и аудит" as pg <<data>>
+node "**Объектное хранилище**\nMinIO / S3, версии сканов" as storage <<data>>
+database "**Резервный сервер**\nПотоковая репликация\nPostgreSQL" as replica <<data>>
+node "**Резервные копии**\nБаза, архив WAL и сканы\nЦель RPO ≤ 15 мин" as backup <<data>>
+
+package "Наблюдаемость" as observ {
+  component "**OpenTelemetry**\nКоллектор" as otel <<app>>
+  component "**Prometheus**\nМетрики и оповещения" as prom <<app>>
+  component "**Журнал аудита**\nСобытия audit_event" as logs <<gate>>
+  otel --> prom : метрики
+}
+
+web --> api : HTTPS
+mobile --> api : HTTPS
+external <..> web : действующие каналы связи\nчерез менеджеров
+api <--> box : HTTPS / MCP
+box <--> solve : MCP
+api --> pg : SQL / TLS
+api --> storage : S3 / HTTPS
+pg --> replica : поток WAL
+pg --> backup : копия и WAL
+storage --> backup : версии
+api ..> otel : OTLP
+box ..> observ : OTLP
+pg ..> logs : аудит
+@enduml

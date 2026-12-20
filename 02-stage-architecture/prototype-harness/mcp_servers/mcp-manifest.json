@@ -1,0 +1,1614 @@
+{
+  "manifestVersion": "1.1.0",
+  "tools": [
+    {
+      "name": "planning_snapshot_get",
+      "description": "Возвращает разрешённую проекцию неизменяемого снимка М1 по рабочей дате, области и версии. Содержит snapshot_id, версию, проверенные заявки, параметры своего парка, согласованные условия ТК и версию матрицы.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "planning_date",
+          "scope",
+          "snapshot_version"
+        ],
+        "properties": {
+          "planning_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "snapshot_version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        }
+      },
+      "accessLevel": "read-only",
+      "timeoutMs": 1500,
+      "enabledInP1": true,
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "rpc_id",
+          "tool"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "rpc_id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "tool": {
+            "const": "planning_snapshot_get"
+          },
+          "data": {
+            "additionalProperties": false,
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/SnapshotPayload"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "title": "Sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "payload",
+              "sha256"
+            ],
+            "title": "Snapshot",
+            "type": "object"
+          },
+          "error_code": {
+            "enum": [
+              "ACCESS_DENIED",
+              "CALL_LIMIT",
+              "INPUT_SCHEMA",
+              "INVALID_OUTPUT",
+              "SOLVER_BUSY",
+              "SOLVER_FAILED",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "data"
+            ]
+          },
+          {
+            "required": [
+              "error_code"
+            ]
+          }
+        ],
+        "$defs": {
+          "Dimensions": {
+            "additionalProperties": false,
+            "properties": {
+              "length_mm": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Length Mm",
+                "type": "integer"
+              },
+              "width_mm": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Width Mm",
+                "type": "integer"
+              },
+              "height_mm": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Height Mm",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "length_mm",
+              "width_mm",
+              "height_mm"
+            ],
+            "title": "Dimensions",
+            "type": "object"
+          },
+          "ExistingTrip": {
+            "additionalProperties": false,
+            "properties": {
+              "trip_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "planned"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "vehicle_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[\\w-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Vehicle Id"
+              },
+              "driver_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[\\w-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Driver Id"
+              },
+              "carrier_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Carrier Id"
+              },
+              "position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Position Ids",
+                "type": "array"
+              },
+              "city_visits": {
+                "maximum": 14,
+                "minimum": 0,
+                "title": "City Visits",
+                "type": "integer"
+              },
+              "visits": {
+                "items": {
+                  "$ref": "#/$defs/Visit"
+                },
+                "maxItems": 202,
+                "minItems": 1,
+                "title": "Visits",
+                "type": "array"
+              },
+              "start_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Start Min",
+                "type": "integer"
+              },
+              "end_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "End Min",
+                "type": "integer"
+              },
+              "cost_kopecks": {
+                "maximum": 100000000000000,
+                "minimum": 0,
+                "title": "Cost Kopecks",
+                "type": "integer"
+              },
+              "peak_mass_kg": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Peak Mass Kg",
+                "type": "integer"
+              },
+              "peak_volume_l": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Peak Volume L",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "trip_id",
+              "status",
+              "position_ids",
+              "city_visits",
+              "visits",
+              "start_min",
+              "end_min",
+              "cost_kopecks",
+              "peak_mass_kg",
+              "peak_volume_l"
+            ],
+            "title": "ExistingTrip",
+            "type": "object"
+          },
+          "Matrix": {
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Version",
+                "type": "string"
+              },
+              "node_ids": {
+                "items": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[\\w-]+$",
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "title": "Node Ids",
+                "type": "array"
+              },
+              "distance_m": {
+                "items": {
+                  "items": {
+                    "maximum": 10000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "title": "Distance M",
+                "type": "array"
+              },
+              "time_min": {
+                "items": {
+                  "items": {
+                    "maximum": 1440,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "title": "Time Min",
+                "type": "array"
+              }
+            },
+            "required": [
+              "version",
+              "node_ids",
+              "distance_m",
+              "time_min"
+            ],
+            "title": "Matrix",
+            "type": "object"
+          },
+          "Order": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Order Id",
+                "type": "string"
+              },
+              "source": {
+                "enum": [
+                  "supply",
+                  "sales"
+                ],
+                "title": "Source",
+                "type": "string"
+              },
+              "line_no": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Line No",
+                "type": "integer"
+              },
+              "file_name": {
+                "enum": [
+                  "supply_orders.xlsx",
+                  "sales_orders.xlsx"
+                ],
+                "title": "File Name",
+                "type": "string"
+              },
+              "sheet": {
+                "const": "Orders",
+                "title": "Sheet",
+                "type": "string"
+              },
+              "excel_row": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Excel Row",
+                "type": "integer"
+              },
+              "warehouse_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Warehouse Id",
+                "type": "string"
+              },
+              "location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Location Id",
+                "type": "string"
+              },
+              "mass_kg": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Mass Kg",
+                "type": "integer"
+              },
+              "volume_l": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Volume L",
+                "type": "integer"
+              },
+              "dimensions": {
+                "$ref": "#/$defs/Dimensions"
+              },
+              "temperature": {
+                "$ref": "#/$defs/Temperature"
+              },
+              "cargo_group": {
+                "enum": [
+                  "general",
+                  "chilled",
+                  "frozen"
+                ],
+                "title": "Cargo Group",
+                "type": "string"
+              },
+              "equipment": {
+                "items": {
+                  "enum": [
+                    "liftgate",
+                    "refrigerator"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "title": "Equipment",
+                "type": "array"
+              },
+              "window": {
+                "$ref": "#/$defs/Window"
+              },
+              "service_min": {
+                "maximum": 180,
+                "minimum": 0,
+                "title": "Service Min",
+                "type": "integer"
+              },
+              "indivisible": {
+                "const": true,
+                "default": true,
+                "title": "Indivisible",
+                "type": "boolean"
+              },
+              "city_visit": {
+                "default": true,
+                "title": "City Visit",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "order_id",
+              "source",
+              "line_no",
+              "file_name",
+              "sheet",
+              "excel_row",
+              "warehouse_id",
+              "location_id",
+              "mass_kg",
+              "volume_l",
+              "dimensions",
+              "temperature",
+              "cargo_group",
+              "equipment",
+              "window",
+              "service_min"
+            ],
+            "title": "Order",
+            "type": "object"
+          },
+          "Resource": {
+            "additionalProperties": false,
+            "description": "Own vehicle/driver pairing or one agreed carrier trip (not a carrier fleet).",
+            "properties": {
+              "resource_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Resource Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "own",
+                  "carrier"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "vehicle_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[\\w-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Vehicle Id"
+              },
+              "driver_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[\\w-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Driver Id"
+              },
+              "carrier_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Carrier Id"
+              },
+              "warehouse_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Warehouse Id",
+                "type": "string"
+              },
+              "availability": {
+                "$ref": "#/$defs/Window"
+              },
+              "capacity_kg": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Capacity Kg",
+                "type": "integer"
+              },
+              "capacity_l": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Capacity L",
+                "type": "integer"
+              },
+              "max_dimensions": {
+                "$ref": "#/$defs/Dimensions"
+              },
+              "temperature_c": {
+                "maximum": 60,
+                "minimum": -60,
+                "title": "Temperature C",
+                "type": "integer"
+              },
+              "equipment": {
+                "items": {
+                  "enum": [
+                    "liftgate",
+                    "refrigerator"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "title": "Equipment",
+                "type": "array"
+              },
+              "allowed_cargo_group": {
+                "enum": [
+                  "general",
+                  "chilled",
+                  "frozen"
+                ],
+                "title": "Allowed Cargo Group",
+                "type": "string"
+              },
+              "fixed_cost_kopecks": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "title": "Fixed Cost Kopecks",
+                "type": "integer"
+              },
+              "per_meter_kopecks": {
+                "maximum": 10000,
+                "minimum": 0,
+                "title": "Per Meter Kopecks",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "resource_id",
+              "trip_id",
+              "kind",
+              "warehouse_id",
+              "availability",
+              "capacity_kg",
+              "capacity_l",
+              "max_dimensions",
+              "temperature_c",
+              "equipment",
+              "allowed_cargo_group",
+              "fixed_cost_kopecks",
+              "per_meter_kopecks"
+            ],
+            "title": "Resource",
+            "type": "object"
+          },
+          "SnapshotPayload": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "const": 1,
+                "default": 1,
+                "title": "Schema Version",
+                "type": "integer"
+              },
+              "snapshot_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "title": "Snapshot Id",
+                "type": "string"
+              },
+              "snapshot_version": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "title": "Snapshot Version",
+                "type": "integer"
+              },
+              "planning_date": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "title": "Planning Date",
+                "type": "string"
+              },
+              "scope": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "title": "Scope",
+                "type": "string"
+              },
+              "rules_version": {
+                "const": "P1-1.2.1",
+                "default": "P1-1.2.1",
+                "title": "Rules Version",
+                "type": "string"
+              },
+              "tariff_version": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Tariff Version",
+                "type": "string"
+              },
+              "orders": {
+                "items": {
+                  "$ref": "#/$defs/Order"
+                },
+                "maxItems": 100,
+                "title": "Orders",
+                "type": "array"
+              },
+              "resources": {
+                "items": {
+                  "$ref": "#/$defs/Resource"
+                },
+                "maxItems": 32,
+                "minItems": 1,
+                "title": "Resources",
+                "type": "array"
+              },
+              "existing_trips": {
+                "items": {
+                  "$ref": "#/$defs/ExistingTrip"
+                },
+                "maxItems": 100,
+                "title": "Existing Trips",
+                "type": "array"
+              },
+              "matrix": {
+                "$ref": "#/$defs/Matrix"
+              },
+              "ready_to_solve": {
+                "default": true,
+                "title": "Ready To Solve",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "snapshot_id",
+              "snapshot_version",
+              "planning_date",
+              "scope",
+              "tariff_version",
+              "orders",
+              "resources",
+              "existing_trips",
+              "matrix"
+            ],
+            "title": "SnapshotPayload",
+            "type": "object"
+          },
+          "Temperature": {
+            "additionalProperties": false,
+            "properties": {
+              "min_c": {
+                "maximum": 60,
+                "minimum": -60,
+                "title": "Min C",
+                "type": "integer"
+              },
+              "max_c": {
+                "maximum": 60,
+                "minimum": -60,
+                "title": "Max C",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "min_c",
+              "max_c"
+            ],
+            "title": "Temperature",
+            "type": "object"
+          },
+          "Visit": {
+            "additionalProperties": false,
+            "properties": {
+              "location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Location Id",
+                "type": "string"
+              },
+              "arrival_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Arrival Min",
+                "type": "integer"
+              },
+              "departure_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Departure Min",
+                "type": "integer"
+              },
+              "pickup_position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Pickup Position Ids",
+                "type": "array"
+              },
+              "delivery_position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Delivery Position Ids",
+                "type": "array"
+              },
+              "city_visit": {
+                "default": true,
+                "title": "City Visit",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "location_id",
+              "arrival_min",
+              "departure_min",
+              "pickup_position_ids",
+              "delivery_position_ids"
+            ],
+            "title": "Visit",
+            "type": "object"
+          },
+          "Window": {
+            "additionalProperties": false,
+            "properties": {
+              "start_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Start Min",
+                "type": "integer"
+              },
+              "end_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "End Min",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "start_min",
+              "end_min"
+            ],
+            "title": "Window",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "geocode_address",
+      "description": "Возвращает кандидатов для подтверждения адреса, координаты, точность, источник и дату проверки. Соответствие подтверждается менеджером через М1.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "address",
+          "locality"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "locality": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "accessLevel": "read-only",
+      "timeoutMs": 2500,
+      "enabledInP1": true,
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "rpc_id",
+          "tool"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "rpc_id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "tool": {
+            "const": "geocode_address"
+          },
+          "data": {
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "unique",
+                  "ambiguous",
+                  "unknown"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "candidates": {
+                "items": {
+                  "$ref": "#/$defs/Candidate"
+                },
+                "maxItems": 10,
+                "title": "Candidates",
+                "type": "array"
+              }
+            },
+            "required": [
+              "status",
+              "candidates"
+            ],
+            "title": "GeocodeResult",
+            "type": "object"
+          },
+          "error_code": {
+            "enum": [
+              "ACCESS_DENIED",
+              "CALL_LIMIT",
+              "INPUT_SCHEMA",
+              "INVALID_OUTPUT",
+              "SOLVER_BUSY",
+              "SOLVER_FAILED",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "data"
+            ]
+          },
+          {
+            "required": [
+              "error_code"
+            ]
+          }
+        ],
+        "$defs": {
+          "Candidate": {
+            "additionalProperties": false,
+            "properties": {
+              "location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Location Id",
+                "type": "string"
+              },
+              "display_address": {
+                "maxLength": 256,
+                "minLength": 1,
+                "title": "Display Address",
+                "type": "string"
+              },
+              "latitude_e6": {
+                "maximum": 90000000,
+                "minimum": -90000000,
+                "title": "Latitude E6",
+                "type": "integer"
+              },
+              "longitude_e6": {
+                "maximum": 180000000,
+                "minimum": -180000000,
+                "title": "Longitude E6",
+                "type": "integer"
+              },
+              "accuracy_m": {
+                "maximum": 10000000,
+                "minimum": 1,
+                "title": "Accuracy M",
+                "type": "integer"
+              },
+              "source": {
+                "const": "synthetic_fixture",
+                "title": "Source",
+                "type": "string"
+              },
+              "checked_date": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "title": "Checked Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "location_id",
+              "display_address",
+              "latitude_e6",
+              "longitude_e6",
+              "accuracy_m",
+              "source",
+              "checked_date"
+            ],
+            "title": "Candidate",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "routing_solve",
+      "description": "Вычисляет предложение по снимку. Профиль P1 допускает только initial. Результат содержит назначения по позициям, визиты, нагрузку, стоимость, минуты, пустой пробег, причины, версию решателя и число доказанных критериев.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "snapshot_id",
+          "mode"
+        ],
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "initial",
+              "replan"
+            ]
+          },
+          "incident_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          }
+        },
+        "if": {
+          "properties": {
+            "mode": {
+              "const": "replan"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "then": {
+          "required": [
+            "incident_id"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "incident_id"
+            ]
+          }
+        }
+      },
+      "accessLevel": "compute-only",
+      "timeoutMs": 12000,
+      "enabledInP1": true,
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "rpc_id",
+          "tool"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "rpc_id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "tool": {
+            "const": "routing_solve"
+          },
+          "data": {
+            "additionalProperties": false,
+            "properties": {
+              "snapshot_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "title": "Snapshot Id",
+                "type": "string"
+              },
+              "snapshot_version": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "title": "Snapshot Version",
+                "type": "integer"
+              },
+              "snapshot_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "title": "Snapshot Sha256",
+                "type": "string"
+              },
+              "proposal_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "title": "Proposal Id",
+                "type": "string"
+              },
+              "solver_version": {
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Solver Version",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "invalid_input",
+                  "no_feasible_solution",
+                  "timeout"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "routes": {
+                "items": {
+                  "$ref": "#/$defs/Route"
+                },
+                "maxItems": 32,
+                "title": "Routes",
+                "type": "array"
+              },
+              "existing_assigned_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Existing Assigned Ids",
+                "type": "array"
+              },
+              "unassigned": {
+                "items": {
+                  "$ref": "#/$defs/Unassigned"
+                },
+                "maxItems": 100,
+                "title": "Unassigned",
+                "type": "array"
+              },
+              "counters": {
+                "items": {
+                  "$ref": "#/$defs/Counter"
+                },
+                "maxItems": 96,
+                "title": "Counters",
+                "type": "array"
+              },
+              "total_cost_kopecks": {
+                "maximum": 100000000000000,
+                "minimum": 0,
+                "title": "Total Cost Kopecks",
+                "type": "integer"
+              },
+              "new_empty_m": {
+                "minimum": 0,
+                "title": "New Empty M",
+                "type": "integer"
+              },
+              "proven_criteria": {
+                "maximum": 3,
+                "minimum": 0,
+                "title": "Proven Criteria",
+                "type": "integer"
+              },
+              "search_limit": {
+                "enum": [
+                  "none",
+                  "deterministic",
+                  "wall_time"
+                ],
+                "title": "Search Limit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "snapshot_id",
+              "snapshot_version",
+              "snapshot_sha256",
+              "proposal_id",
+              "solver_version",
+              "status",
+              "routes",
+              "existing_assigned_ids",
+              "unassigned",
+              "counters",
+              "total_cost_kopecks",
+              "new_empty_m",
+              "proven_criteria",
+              "search_limit"
+            ],
+            "title": "RoutingResult",
+            "type": "object"
+          },
+          "error_code": {
+            "enum": [
+              "ACCESS_DENIED",
+              "CALL_LIMIT",
+              "INPUT_SCHEMA",
+              "INVALID_OUTPUT",
+              "SOLVER_BUSY",
+              "SOLVER_FAILED",
+              "INTERNAL_ERROR"
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "data"
+            ]
+          },
+          {
+            "required": [
+              "error_code"
+            ]
+          }
+        ],
+        "$defs": {
+          "Counter": {
+            "additionalProperties": false,
+            "properties": {
+              "resource_type": {
+                "enum": [
+                  "vehicle",
+                  "driver",
+                  "carrier_trip"
+                ],
+                "title": "Resource Type",
+                "type": "string"
+              },
+              "resource_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Resource Id",
+                "type": "string"
+              },
+              "prior": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Prior",
+                "type": "integer"
+              },
+              "added": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Added",
+                "type": "integer"
+              },
+              "limit": {
+                "const": 14,
+                "default": 14,
+                "title": "Limit",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "resource_type",
+              "resource_id",
+              "prior",
+              "added"
+            ],
+            "title": "Counter",
+            "type": "object"
+          },
+          "Route": {
+            "additionalProperties": false,
+            "properties": {
+              "trip_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "resource_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Resource Id",
+                "type": "string"
+              },
+              "visits": {
+                "items": {
+                  "$ref": "#/$defs/Visit"
+                },
+                "maxItems": 202,
+                "minItems": 1,
+                "title": "Visits",
+                "type": "array"
+              },
+              "segments": {
+                "items": {
+                  "$ref": "#/$defs/Segment"
+                },
+                "maxItems": 202,
+                "title": "Segments",
+                "type": "array"
+              },
+              "distance_m": {
+                "maximum": 2100000000,
+                "minimum": 0,
+                "title": "Distance M",
+                "type": "integer"
+              },
+              "duration_min": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Duration Min",
+                "type": "integer"
+              },
+              "start_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Start Min",
+                "type": "integer"
+              },
+              "end_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "End Min",
+                "type": "integer"
+              },
+              "cost_kopecks": {
+                "maximum": 100000000000000,
+                "minimum": 0,
+                "title": "Cost Kopecks",
+                "type": "integer"
+              },
+              "city_visits": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "City Visits",
+                "type": "integer"
+              },
+              "peak_mass_kg": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Peak Mass Kg",
+                "type": "integer"
+              },
+              "peak_volume_l": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Peak Volume L",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "trip_id",
+              "resource_id",
+              "visits",
+              "segments",
+              "distance_m",
+              "duration_min",
+              "start_min",
+              "end_min",
+              "cost_kopecks",
+              "city_visits",
+              "peak_mass_kg",
+              "peak_volume_l"
+            ],
+            "title": "Route",
+            "type": "object"
+          },
+          "Segment": {
+            "additionalProperties": false,
+            "properties": {
+              "from_location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "From Location Id",
+                "type": "string"
+              },
+              "to_location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "To Location Id",
+                "type": "string"
+              },
+              "distance_m": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Distance M",
+                "type": "integer"
+              },
+              "duration_min": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Duration Min",
+                "type": "integer"
+              },
+              "load_kg": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Load Kg",
+                "type": "integer"
+              },
+              "load_l": {
+                "maximum": 10000000,
+                "minimum": 0,
+                "title": "Load L",
+                "type": "integer"
+              },
+              "loaded_position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Loaded Position Ids",
+                "type": "array"
+              }
+            },
+            "required": [
+              "from_location_id",
+              "to_location_id",
+              "distance_m",
+              "duration_min",
+              "load_kg",
+              "load_l",
+              "loaded_position_ids"
+            ],
+            "title": "Segment",
+            "type": "object"
+          },
+          "Unassigned": {
+            "additionalProperties": false,
+            "properties": {
+              "position_id": {
+                "maxLength": 84,
+                "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                "title": "Position Id",
+                "type": "string"
+              },
+              "reason_code": {
+                "enum": [
+                  "MAX_CAPACITY_EXCEEDED",
+                  "NO_COMPATIBLE_RESOURCE",
+                  "NOT_ASSIGNED"
+                ],
+                "title": "Reason Code",
+                "type": "string"
+              },
+              "measured_kg": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Measured Kg"
+              },
+              "limit_kg": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Limit Kg"
+              }
+            },
+            "required": [
+              "position_id",
+              "reason_code"
+            ],
+            "title": "Unassigned",
+            "type": "object"
+          },
+          "Visit": {
+            "additionalProperties": false,
+            "properties": {
+              "location_id": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[\\w-]+$",
+                "title": "Location Id",
+                "type": "string"
+              },
+              "arrival_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Arrival Min",
+                "type": "integer"
+              },
+              "departure_min": {
+                "maximum": 1440,
+                "minimum": 0,
+                "title": "Departure Min",
+                "type": "integer"
+              },
+              "pickup_position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Pickup Position Ids",
+                "type": "array"
+              },
+              "delivery_position_ids": {
+                "items": {
+                  "maxLength": 84,
+                  "pattern": "^(supply|sales)-[\\w-]+-[0-9]+$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "title": "Delivery Position Ids",
+                "type": "array"
+              },
+              "city_visit": {
+                "default": true,
+                "title": "City Visit",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "location_id",
+              "arrival_min",
+              "departure_min",
+              "pickup_position_ids",
+              "delivery_position_ids"
+            ],
+            "title": "Visit",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "settlements_read",
+      "description": "Контракт целевой М4 для разрешённой проекции взаиморасчётов. Профиль P1 запрещает вызов и не загружает финансовые данные.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "carrier_id",
+          "period"
+        ],
+        "properties": {
+          "carrier_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date_from",
+              "date_to"
+            ],
+            "properties": {
+              "date_from": {
+                "type": "string",
+                "format": "date"
+              },
+              "date_to": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      },
+      "accessLevel": "read-only",
+      "timeoutMs": 2000,
+      "enabledInP1": false,
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "rpc_id",
+          "tool",
+          "error_code"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "rpc_id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "tool": {
+            "const": "settlements_read"
+          },
+          "error_code": {
+            "const": "ACCESS_DENIED"
+          }
+        }
+      }
+    }
+  ],
+  "protocolVersion": "2025-11-25",
+  "profile": "P1",
+  "toolErrorCodes": [
+    "ACCESS_DENIED",
+    "CALL_LIMIT",
+    "INPUT_SCHEMA",
+    "INVALID_OUTPUT",
+    "SOLVER_BUSY",
+    "SOLVER_FAILED",
+    "INTERNAL_ERROR"
+  ]
+}

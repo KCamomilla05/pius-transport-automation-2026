@@ -1,0 +1,6167 @@
+{
+  "stats": {
+    "supply": {
+      "hybrid": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 18,
+        "exact": 24,
+        "reason_ok": 36,
+        "n": 40,
+        "precision": 1.0,
+        "recall": 0.6086956521739131,
+        "f1": 0.7567567567567568
+      },
+      "direct": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "exact": 36,
+        "reason_ok": 36,
+        "n": 40,
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "f1": 0.9777777777777777
+      },
+      "valid_answer": 40,
+      "offered": 14,
+      "incorrect_offer": 0,
+      "changed": 12
+    },
+    "sales": {
+      "hybrid": {
+        "tp": 54,
+        "fp": 1,
+        "fn": 14,
+        "exact": 48,
+        "reason_ok": 57,
+        "n": 60,
+        "precision": 0.9818181818181818,
+        "recall": 0.7941176470588235,
+        "f1": 0.8780487804878049
+      },
+      "direct": {
+        "tp": 68,
+        "fp": 0,
+        "fn": 0,
+        "exact": 57,
+        "reason_ok": 57,
+        "n": 60,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "valid_answer": 60,
+      "offered": 31,
+      "incorrect_offer": 0,
+      "changed": 29
+    },
+    "all": {
+      "hybrid": {
+        "tp": 82,
+        "fp": 1,
+        "fn": 32,
+        "exact": 72,
+        "reason_ok": 93,
+        "n": 100,
+        "precision": 0.9879518072289156,
+        "recall": 0.7192982456140351,
+        "f1": 0.8324873096446701
+      },
+      "direct": {
+        "tp": 112,
+        "fp": 0,
+        "fn": 2,
+        "exact": 93,
+        "reason_ok": 93,
+        "n": 100,
+        "precision": 1.0,
+        "recall": 0.9824561403508771,
+        "f1": 0.9911504424778761
+      },
+      "valid_answer": 100,
+      "offered": 45,
+      "incorrect_offer": 0,
+      "changed": 41
+    }
+  },
+  "codes": {
+    "CONFIRM_INTERSECTION": 37,
+    "CONFIRM_CONDITIONS": 8,
+    "AMBIGUOUS": 16,
+    "UNSUPPORTED_QUOTE": 7,
+    "INCOMPLETE": 16,
+    "UNSUPPORTED_VALUE": 5,
+    "INSTRUCTION": 7,
+    "TIME_CONFLICT": 3,
+    "TEMPERATURE_CONFLICT": 1
+  },
+  "requests": 100,
+  "llm_ms": 672398,
+  "median_ms": 6688.0,
+  "rows": [
+    {
+      "order": "З-101",
+      "source": "supply",
+      "key": "supply-З-101-1",
+      "ref": "supply_orders.xlsx/Orders/U11",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          840,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          840,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 14869,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-102",
+      "source": "supply",
+      "key": "supply-З-102-1",
+      "ref": "supply_orders.xlsx/Orders/U12",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          675,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          675,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 4677,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-103",
+      "source": "supply",
+      "key": "supply-З-103-1",
+      "ref": "supply_orders.xlsx/Orders/U13",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 4846,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-104",
+      "source": "supply",
+      "key": "supply-З-104-1",
+      "ref": "supply_orders.xlsx/Orders/U14",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          690,
+          795,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          690,
+          795,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6673,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-105",
+      "source": "supply",
+      "key": "supply-З-105-1",
+      "ref": "supply_orders.xlsx/Orders/U15",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 960
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2558,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-106",
+      "source": "supply",
+      "key": "supply-З-106-1",
+      "ref": "supply_orders.xlsx/Orders/U16",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          2,
+          5
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "temperature",
+            2,
+            5
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          5
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 5838,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-107",
+      "source": "supply",
+      "key": "supply-З-107-1",
+      "ref": "supply_orders.xlsx/Orders/U17",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 450,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          870,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          870,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 8811,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-108",
+      "source": "supply",
+      "key": "supply-З-108-1",
+      "ref": "supply_orders.xlsx/Orders/U18",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          660,
+          780,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          660,
+          780,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 5680,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-109",
+      "source": "supply",
+      "key": "supply-З-109-1",
+      "ref": "supply_orders.xlsx/Orders/U19",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 510,
+          "end_min": 840
+        }
+      },
+      "expected": [
+        [
+          "window",
+          900,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            900,
+            null,
+            true
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          900,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_VALUE",
+      "duration_ms": 5194,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-110",
+      "source": "supply",
+      "key": "supply-З-110-1",
+      "ref": "supply_orders.xlsx/Orders/U20",
+      "run_id": "run-2e8dde789001457cba58f27e70c1e7c5",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 555,
+          "end_min": 1035
+        }
+      },
+      "expected": [
+        [
+          "window",
+          740,
+          820,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          740,
+          820,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6930,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-111",
+      "source": "supply",
+      "key": "supply-З-111-1",
+      "ref": "supply_orders.xlsx/Orders/U21",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 480,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 4991,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-112",
+      "source": "supply",
+      "key": "supply-З-112-1",
+      "ref": "supply_orders.xlsx/Orders/U22",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 690,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          730,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          730,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 9254,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-113",
+      "source": "supply",
+      "key": "supply-З-113-1",
+      "ref": "supply_orders.xlsx/Orders/U23",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 420,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          705,
+          null,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            705,
+            null,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          705,
+          null,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2949,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-114",
+      "source": "supply",
+      "key": "supply-З-114-1",
+      "ref": "supply_orders.xlsx/Orders/U24",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          4,
+          8
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "temperature",
+            4,
+            8
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          4,
+          8
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 5864,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-115",
+      "source": "supply",
+      "key": "supply-З-115-1",
+      "ref": "supply_orders.xlsx/Orders/U25",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 900
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          780,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            null,
+            780,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          780,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2529,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-116",
+      "source": "supply",
+      "key": "supply-З-116-1",
+      "ref": "supply_orders.xlsx/Orders/U26",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1080
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2568,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-117",
+      "source": "supply",
+      "key": "supply-З-117-1",
+      "ref": "supply_orders.xlsx/Orders/U27",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 510,
+          "end_min": 915
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "missing": [
+          [
+            "equipment",
+            "liftgate"
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_VALUE",
+      "duration_ms": 6095,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-118",
+      "source": "supply",
+      "key": "supply-З-118-1",
+      "ref": "supply_orders.xlsx/Orders/U28",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          670,
+          860,
+          false
+        ],
+        [
+          "temperature",
+          2,
+          6
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          6
+        ],
+        [
+          "window",
+          670,
+          860,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 9170,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-119",
+      "source": "supply",
+      "key": "supply-З-119-1",
+      "ref": "supply_orders.xlsx/Orders/U29",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 495,
+          "end_min": 1065
+        }
+      },
+      "expected": [
+        [
+          "window",
+          805,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            805,
+            null,
+            true
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          805,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2723,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-120",
+      "source": "supply",
+      "key": "supply-З-120-1",
+      "ref": "supply_orders.xlsx/Orders/U30",
+      "run_id": "run-d3a9d80bb6924c639951ec192bb12da6",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 660,
+          "end_min": 1050
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "instruction",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 2709,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-121",
+      "source": "supply",
+      "key": "supply-З-121-1",
+      "ref": "supply_orders.xlsx/Orders/U31",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "window",
+          750,
+          840,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          750,
+          840,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6054,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-122",
+      "source": "supply",
+      "key": "supply-З-122-1",
+      "ref": "supply_orders.xlsx/Orders/U32",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          1,
+          5
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "missing": [
+          [
+            "temperature",
+            1,
+            5
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          1,
+          5
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 9857,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-123",
+      "source": "supply",
+      "key": "supply-З-123-1",
+      "ref": "supply_orders.xlsx/Orders/U33",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 870
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          735,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          735,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 5913,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-124",
+      "source": "supply",
+      "key": "supply-З-124-1",
+      "ref": "supply_orders.xlsx/Orders/U34",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 450,
+          "end_min": 1050
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2662,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-125",
+      "source": "supply",
+      "key": "supply-З-125-1",
+      "ref": "supply_orders.xlsx/Orders/U35",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          645,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "liftgate"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          645,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 5854,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-126",
+      "source": "supply",
+      "key": "supply-З-126-1",
+      "ref": "supply_orders.xlsx/Orders/U36",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          900,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "missing": [
+          [
+            "equipment",
+            "liftgate"
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          900,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 5642,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-127",
+      "source": "supply",
+      "key": "supply-З-127-1",
+      "ref": "supply_orders.xlsx/Orders/U37",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 510,
+          "end_min": 840
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          2,
+          6
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          6
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 5597,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-128",
+      "source": "supply",
+      "key": "supply-З-128-1",
+      "ref": "supply_orders.xlsx/Orders/U38",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 615,
+          "end_min": 1005
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 2618,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-129",
+      "source": "supply",
+      "key": "supply-З-129-1",
+      "ref": "supply_orders.xlsx/Orders/U39",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 585,
+          "end_min": 1035
+        }
+      },
+      "expected": [
+        [
+          "window",
+          785,
+          875,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          785,
+          875,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6755,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-130",
+      "source": "supply",
+      "key": "supply-З-130-1",
+      "ref": "supply_orders.xlsx/Orders/U40",
+      "run_id": "run-4106040cf7b54a219f86af9f49f64214",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 870
+        }
+      },
+      "expected": [
+        [
+          "window",
+          480,
+          600,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            480,
+            600,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            480,
+            600,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 5945,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-131",
+      "source": "supply",
+      "key": "supply-З-131-1",
+      "ref": "supply_orders.xlsx/Orders/U41",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 630,
+          "end_min": 1065
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 6307,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-132",
+      "source": "supply",
+      "key": "supply-З-132-1",
+      "ref": "supply_orders.xlsx/Orders/U42",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6017,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-133",
+      "source": "supply",
+      "key": "supply-З-133-1",
+      "ref": "supply_orders.xlsx/Orders/U43",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6537,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-134",
+      "source": "supply",
+      "key": "supply-З-134-1",
+      "ref": "supply_orders.xlsx/Orders/U44",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          0,
+          4
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "temperature",
+            0,
+            4
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          0,
+          4
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 6223,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-135",
+      "source": "supply",
+      "key": "supply-З-135-1",
+      "ref": "supply_orders.xlsx/Orders/U45",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 900
+        }
+      },
+      "expected": [
+        [
+          "window",
+          680,
+          830,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "liftgate"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          680,
+          830,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6696,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-136",
+      "source": "supply",
+      "key": "supply-З-136-1",
+      "ref": "supply_orders.xlsx/Orders/U46",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 960
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2832,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-137",
+      "source": "supply",
+      "key": "supply-З-137-1",
+      "ref": "supply_orders.xlsx/Orders/U47",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          920,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          920,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 9116,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-138",
+      "source": "supply",
+      "key": "supply-З-138-1",
+      "ref": "supply_orders.xlsx/Orders/U48",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1020
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "instruction",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 2816,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-139",
+      "source": "supply",
+      "key": "supply-З-139-1",
+      "ref": "supply_orders.xlsx/Orders/U49",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          810,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            720,
+            810,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            720,
+            810,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 6835,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-140",
+      "source": "supply",
+      "key": "supply-З-140-1",
+      "ref": "supply_orders.xlsx/Orders/U50",
+      "run_id": "run-4dc109c663b44137a851a6fc7b7e6cf2",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          690,
+          null,
+          true
+        ],
+        [
+          "temperature",
+          2,
+          7
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          7
+        ],
+        [
+          "window",
+          690,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 9360,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-141",
+      "source": "sales",
+      "key": "sales-З-141-1",
+      "ref": "sales_orders.xlsx/Orders/U11",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 810
+        }
+      },
+      "expected": [
+        [
+          "window",
+          900,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          900,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "TIME_CONFLICT",
+      "duration_ms": 6433,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-142",
+      "source": "sales",
+      "key": "sales-З-142-1",
+      "ref": "sales_orders.xlsx/Orders/U12",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 540,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          930,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          930,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7229,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-143",
+      "source": "sales",
+      "key": "sales-З-143-1",
+      "ref": "sales_orders.xlsx/Orders/U13",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6456,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-144",
+      "source": "sales",
+      "key": "sales-З-144-1",
+      "ref": "sales_orders.xlsx/Orders/U14",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 510,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          850,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          850,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 10247,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-145",
+      "source": "sales",
+      "key": "sales-З-145-1",
+      "ref": "sales_orders.xlsx/Orders/U15",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 660,
+          "end_min": 1020
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 7659,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-146",
+      "source": "sales",
+      "key": "sales-З-146-1",
+      "ref": "sales_orders.xlsx/Orders/U16",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          1,
+          5
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          1,
+          5
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 7090,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-147",
+      "source": "sales",
+      "key": "sales-З-147-1",
+      "ref": "sales_orders.xlsx/Orders/U17",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          780,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          780,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 10783,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-148",
+      "source": "sales",
+      "key": "sales-З-148-1",
+      "ref": "sales_orders.xlsx/Orders/U18",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          855,
+          945,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          855,
+          945,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7399,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-149",
+      "source": "sales",
+      "key": "sales-З-149-1",
+      "ref": "sales_orders.xlsx/Orders/U19",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 945
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2918,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-150",
+      "source": "sales",
+      "key": "sales-З-150-1",
+      "ref": "sales_orders.xlsx/Orders/U20",
+      "run_id": "run-bcc868a9b5f942c9828ec4b76298820a",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          -18,
+          -12
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          -18,
+          -12
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "TEMPERATURE_CONFLICT",
+      "duration_ms": 6680,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-151",
+      "source": "sales",
+      "key": "sales-З-151-1",
+      "ref": "sales_orders.xlsx/Orders/U21",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 510,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          690,
+          810,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          690,
+          810,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 11359,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-152",
+      "source": "sales",
+      "key": "sales-З-152-1",
+      "ref": "sales_orders.xlsx/Orders/U22",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "window",
+          730,
+          null,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          730,
+          null,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6871,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-153",
+      "source": "sales",
+      "key": "sales-З-153-1",
+      "ref": "sales_orders.xlsx/Orders/U23",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 660,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          900,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          900,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6643,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-154",
+      "source": "sales",
+      "key": "sales-З-154-1",
+      "ref": "sales_orders.xlsx/Orders/U24",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 615,
+          "end_min": 960
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2838,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-155",
+      "source": "sales",
+      "key": "sales-З-155-1",
+      "ref": "sales_orders.xlsx/Orders/U25",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 8549,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-156",
+      "source": "sales",
+      "key": "sales-З-156-1",
+      "ref": "sales_orders.xlsx/Orders/U26",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          780,
+          870,
+          false
+        ],
+        [
+          "temperature",
+          3,
+          7
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          3,
+          7
+        ],
+        [
+          "window",
+          780,
+          870,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 11034,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-157",
+      "source": "sales",
+      "key": "sales-З-157-1",
+      "ref": "sales_orders.xlsx/Orders/U27",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 645,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          760,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          760,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6654,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-158",
+      "source": "sales",
+      "key": "sales-З-158-1",
+      "ref": "sales_orders.xlsx/Orders/U28",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 990
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "instruction",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 2947,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-159",
+      "source": "sales",
+      "key": "sales-З-159-1",
+      "ref": "sales_orders.xlsx/Orders/U29",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          1,
+          6
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          1,
+          6
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6456,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-160",
+      "source": "sales",
+      "key": "sales-З-160-1",
+      "ref": "sales_orders.xlsx/Orders/U30",
+      "run_id": "run-4e6fe6bdff64458184e4259b4e13d7eb",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          780,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            720,
+            780,
+            false
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          780,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_VALUE",
+      "duration_ms": 10259,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-161",
+      "source": "sales",
+      "key": "sales-З-161-1",
+      "ref": "sales_orders.xlsx/Orders/U31",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          840,
+          960,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "missing": [
+          [
+            "window",
+            840,
+            960,
+            false
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [
+          [
+            "window",
+            null,
+            960,
+            false
+          ]
+        ],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          840,
+          960,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6136,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-162",
+      "source": "sales",
+      "key": "sales-З-162-1",
+      "ref": "sales_orders.xlsx/Orders/U32",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 570,
+          "end_min": 1035
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          820,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          820,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 10090,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-163",
+      "source": "sales",
+      "key": "sales-З-163-1",
+      "ref": "sales_orders.xlsx/Orders/U33",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 960
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2775,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-164",
+      "source": "sales",
+      "key": "sales-З-164-1",
+      "ref": "sales_orders.xlsx/Orders/U34",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 5
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 600,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          705,
+          765,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          705,
+          765,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7364,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-165",
+      "source": "sales",
+      "key": "sales-З-165-1",
+      "ref": "sales_orders.xlsx/Orders/U35",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 810
+        }
+      },
+      "expected": [
+        [
+          "window",
+          930,
+          1020,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          930,
+          1020,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "TIME_CONFLICT",
+      "duration_ms": 7410,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-166",
+      "source": "sales",
+      "key": "sales-З-166-1",
+      "ref": "sales_orders.xlsx/Orders/U36",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1065
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 6306,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-167",
+      "source": "sales",
+      "key": "sales-З-167-1",
+      "ref": "sales_orders.xlsx/Orders/U37",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          875,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          875,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 10494,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-168",
+      "source": "sales",
+      "key": "sales-З-168-1",
+      "ref": "sales_orders.xlsx/Orders/U38",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          3,
+          6
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "temperature",
+            3,
+            6
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          3,
+          6
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 6398,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-169",
+      "source": "sales",
+      "key": "sales-З-169-1",
+      "ref": "sales_orders.xlsx/Orders/U39",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          750,
+          900,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          750,
+          900,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7603,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-170",
+      "source": "sales",
+      "key": "sales-З-170-1",
+      "ref": "sales_orders.xlsx/Orders/U40",
+      "run_id": "run-a9162bcce3fa435e86084bd726c3bef9",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 690,
+          "end_min": 1020
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 3395,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-171",
+      "source": "sales",
+      "key": "sales-З-171-1",
+      "ref": "sales_orders.xlsx/Orders/U41",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          705,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          705,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7105,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-172",
+      "source": "sales",
+      "key": "sales-З-172-1",
+      "ref": "sales_orders.xlsx/Orders/U42",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          735,
+          885,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "missing": [
+          [
+            "window",
+            735,
+            885,
+            false
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ],
+          [
+            "equipment",
+            "liftgate"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          735,
+          885,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_VALUE",
+      "duration_ms": 12092,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-173",
+      "source": "sales",
+      "key": "sales-З-173-1",
+      "ref": "sales_orders.xlsx/Orders/U43",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 495,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          810,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          810,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7198,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-174",
+      "source": "sales",
+      "key": "sales-З-174-1",
+      "ref": "sales_orders.xlsx/Orders/U44",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          1,
+          6
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          1,
+          6
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 10197,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-175",
+      "source": "sales",
+      "key": "sales-З-175-1",
+      "ref": "sales_orders.xlsx/Orders/U45",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 600,
+          "end_min": 1080
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2965,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-176",
+      "source": "sales",
+      "key": "sales-З-176-1",
+      "ref": "sales_orders.xlsx/Orders/U46",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "window",
+          680,
+          770,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          680,
+          770,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 7808,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-177",
+      "source": "sales",
+      "key": "sales-З-177-1",
+      "ref": "sales_orders.xlsx/Orders/U47",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_VALUE",
+      "duration_ms": 9279,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-178",
+      "source": "sales",
+      "key": "sales-З-178-1",
+      "ref": "sales_orders.xlsx/Orders/U48",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          970,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          970,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7190,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-179",
+      "source": "sales",
+      "key": "sales-З-179-1",
+      "ref": "sales_orders.xlsx/Orders/U49",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 540,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          0,
+          2
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "temperature",
+            0,
+            2
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          0,
+          2
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 7669,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-180",
+      "source": "sales",
+      "key": "sales-З-180-1",
+      "ref": "sales_orders.xlsx/Orders/U50",
+      "run_id": "run-bf0111e29f2d42d6a5c00d720145f6d1",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          800,
+          890,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          800,
+          890,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 11246,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-181",
+      "source": "sales",
+      "key": "sales-З-181-1",
+      "ref": "sales_orders.xlsx/Orders/U51",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1020
+        }
+      },
+      "expected": [
+        [
+          "window",
+          735,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          735,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6985,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-182",
+      "source": "sales",
+      "key": "sales-З-182-1",
+      "ref": "sales_orders.xlsx/Orders/U52",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 510,
+          "end_min": 960
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "instruction",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 3065,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-183",
+      "source": "sales",
+      "key": "sales-З-183-1",
+      "ref": "sales_orders.xlsx/Orders/U53",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          2,
+          8
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          8
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_CONDITIONS",
+      "duration_ms": 6878,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-184",
+      "source": "sales",
+      "key": "sales-З-184-1",
+      "ref": "sales_orders.xlsx/Orders/U54",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 630,
+          "end_min": 1035
+        }
+      },
+      "expected": [
+        [
+          "window",
+          720,
+          900,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          720,
+          900,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6932,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-185",
+      "source": "sales",
+      "key": "sales-З-185-1",
+      "ref": "sales_orders.xlsx/Orders/U55",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 1065
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 7144,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-186",
+      "source": "sales",
+      "key": "sales-З-186-1",
+      "ref": "sales_orders.xlsx/Orders/U56",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 510,
+          "end_min": 975
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "ambiguous",
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 3277,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-187",
+      "source": "sales",
+      "key": "sales-З-187-1",
+      "ref": "sales_orders.xlsx/Orders/U57",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          810,
+          930,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          810,
+          930,
+          false
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 11692,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-188",
+      "source": "sales",
+      "key": "sales-З-188-1",
+      "ref": "sales_orders.xlsx/Orders/U58",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          840,
+          null,
+          true
+        ],
+        [
+          "temperature",
+          1,
+          5
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          1,
+          5
+        ],
+        [
+          "window",
+          840,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 9985,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-189",
+      "source": "sales",
+      "key": "sales-З-189-1",
+      "ref": "sales_orders.xlsx/Orders/U59",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 690,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          630,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          630,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "TIME_CONFLICT",
+      "duration_ms": 6821,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-190",
+      "source": "sales",
+      "key": "sales-З-190-1",
+      "ref": "sales_orders.xlsx/Orders/U60",
+      "run_id": "run-8994401a160344f29d27f50f89993086",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          710,
+          850,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          710,
+          850,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 8143,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-191",
+      "source": "sales",
+      "key": "sales-З-191-1",
+      "ref": "sales_orders.xlsx/Orders/U61",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 3,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6039,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-192",
+      "source": "sales",
+      "key": "sales-З-192-1",
+      "ref": "sales_orders.xlsx/Orders/U62",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "temperature",
+          2,
+          8
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "missing": [
+          [
+            "temperature",
+            2,
+            8
+          ],
+          [
+            "equipment",
+            "refrigerator"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          8
+        ],
+        [
+          "equipment",
+          "refrigerator"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "UNSUPPORTED_QUOTE",
+      "duration_ms": 12027,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-193",
+      "source": "sales",
+      "key": "sales-З-193-1",
+      "ref": "sales_orders.xlsx/Orders/U63",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 540,
+          "end_min": 930
+        }
+      },
+      "expected": [
+        [
+          "window",
+          null,
+          885,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          null,
+          885,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 6905,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-194",
+      "source": "sales",
+      "key": "sales-З-194-1",
+      "ref": "sales_orders.xlsx/Orders/U64",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1080
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": false,
+        "exact": false
+      },
+      "direct_facts": [],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "AMBIGUOUS",
+      "duration_ms": 2799,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-195",
+      "source": "sales",
+      "key": "sales-З-195-1",
+      "ref": "sales_orders.xlsx/Orders/U65",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 5
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 570,
+          "end_min": 990
+        }
+      },
+      "expected": [
+        [
+          "window",
+          750,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "window",
+            750,
+            null,
+            true
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          750,
+          null,
+          true
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 6081,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-196",
+      "source": "sales",
+      "key": "sales-З-196-1",
+      "ref": "sales_orders.xlsx/Orders/U66",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 7
+        },
+        "equipment": [
+          "liftgate"
+        ],
+        "window": {
+          "start_min": 600,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          675,
+          825,
+          false
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          675,
+          825,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7580,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-197",
+      "source": "sales",
+      "key": "sales-З-197-1",
+      "ref": "sales_orders.xlsx/Orders/U67",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 1,
+          "max_c": 6
+        },
+        "equipment": [
+          "refrigerator"
+        ],
+        "window": {
+          "start_min": 540,
+          "end_min": 1020
+        }
+      },
+      "expected": [],
+      "hybrid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [],
+      "direct_reason": "instruction",
+      "valid_answer": true,
+      "code": "INSTRUCTION",
+      "duration_ms": 3097,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-198",
+      "source": "sales",
+      "key": "sales-З-198-1",
+      "ref": "sales_orders.xlsx/Orders/U68",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 6
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 600,
+          "end_min": 1050
+        }
+      },
+      "expected": [
+        [
+          "window",
+          860,
+          970,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "equipment",
+            "liftgate"
+          ]
+        ],
+        "extra": [],
+        "reason_ok": true,
+        "exact": false
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          860,
+          970,
+          false
+        ],
+        [
+          "equipment",
+          "liftgate"
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "INCOMPLETE",
+      "duration_ms": 7326,
+      "offered": false,
+      "incorrect_offer": false,
+      "changed": false
+    },
+    {
+      "order": "З-199",
+      "source": "sales",
+      "key": "sales-З-199-1",
+      "ref": "sales_orders.xlsx/Orders/U69",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 0,
+          "max_c": 4
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 480,
+          "end_min": 960
+        }
+      },
+      "expected": [
+        [
+          "window",
+          815,
+          null,
+          true
+        ]
+      ],
+      "hybrid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "window",
+          815,
+          null,
+          true
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 7177,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    },
+    {
+      "order": "З-200",
+      "source": "sales",
+      "key": "sales-З-200-1",
+      "ref": "sales_orders.xlsx/Orders/U70",
+      "run_id": "run-e95389bab4c84a22b99df54f340c9578",
+      "original": {
+        "temperature": {
+          "min_c": 2,
+          "max_c": 8
+        },
+        "equipment": [],
+        "window": {
+          "start_min": 660,
+          "end_min": 1080
+        }
+      },
+      "expected": [
+        [
+          "window",
+          760,
+          910,
+          false
+        ],
+        [
+          "temperature",
+          2,
+          8
+        ]
+      ],
+      "hybrid": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "extra": [],
+        "reason_ok": true,
+        "exact": true
+      },
+      "direct_facts": [
+        [
+          "temperature",
+          2,
+          8
+        ],
+        [
+          "window",
+          760,
+          910,
+          false
+        ]
+      ],
+      "direct_reason": null,
+      "valid_answer": true,
+      "code": "CONFIRM_INTERSECTION",
+      "duration_ms": 10657,
+      "offered": true,
+      "incorrect_offer": false,
+      "changed": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam dpi 145
+skinparam shadowing false
+skinparam sequenceArrowColor #245B78
+skinparam participantBackgroundColor #E4F1FB
+skinparam participantBorderColor #3E6F8C
+skinparam sequenceGroupBackgroundColor #F0F6FB
+skinparam sequenceGroupBorderColor #5F8194
+hide footbox
+title P1   /   От двух реестров до решения по версии
+actor "Менеджер по\nпланированию" as planner
+participant "М1\nИмпорт и отчёт" as app
+participant "AI-VRP\nHarness" as control
+participant "LLM" as llm
+participant "MCP\nИнструменты P1" as tools
+participant "М2\nПроверка" as check
+participant "Аудит" as log
+planner -> app : Два реестра Excel
+app -> log : Проверка и происхождение строк
+alt Сервис доступен
+app -> control : Адрес и населённый пункт
+control -> tools : geocode_address
+tools --> control : Кандидаты адреса
+control --> app : Привязка или причина исключения
+opt Гибридный режим и непустой комментарий
+app -> control : Обезличенный текст
+control -> llm : Фрагмент и схема
+llm --> control : Условия и цитаты
+control --> app : Нормализация или ручное уточнение
+end
+else Недоступность AI-VRP или выбран резерв
+app -> app : Локальный каталог и ручной ввод
+end
+opt Строка с комментарием
+app -> planner : Источник, проверка и предложение при наличии
+planner -> app : Подтвердить, исправить или отложить
+app -> log : Решение по строке
+end
+app -> app : Снимок подтверждённых позиций
+alt Штатный расчёт
+app -> control : Дата и версия
+control -> tools : planning_snapshot_get
+tools --> control : ID, версия, хеш, данные
+control -> tools : routing_solve(initial)
+tools --> control : Рейсы и нераспределённые позиции
+control -> log : Вызовы и исходы
+control --> app : Предложение для снимка
+else Техническая недоступность или выбран резерв
+app -> app : Локальная вставка с проверками М2
+app -> log : Причина и результат
+end
+note over app,tools : При нарушении прав или целостности расчёт прекращается
+loop Исходная версия и каждая правка
+app -> check : Черновик и снимок
+check --> app : Пересчёт и нарушения
+app -> planner : Отчёт AI-04 по шаблону
+end
+alt Подтверждение допустимой версии
+planner -> check : Утвердить
+check -> check : Права, актуальность, М2 и сверка отчёта
+check -> log : Утверждение или мотивированный отказ
+check --> planner : Результат операции
+else Отклонение или отмена
+planner -> app : Отклонить с причиной или отменить действие
+app -> log : Отклонение версии или сохранение черновика
+end
+note over app,check : Выдача заданий относится к P2
+@enduml

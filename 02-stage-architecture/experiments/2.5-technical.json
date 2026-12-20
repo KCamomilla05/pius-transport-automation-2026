@@ -1,0 +1,951 @@
+{
+  "actor": "scripted_input",
+  "inputs": {
+    "supply_orders.xlsx": "50dc18fb4c5df2e36ff06d22b5d7e7b6579c6701bf62890456081f5a28a8665c",
+    "sales_orders.xlsx": "9f6e44c4d9692b3e9029fca27e7b64974f773129278379bcd28d2952506695c2",
+    "fleet_and_matrix.json": "3baa1932a74ce86996ed9e981df600b170b60e52b94946c1100f51e06593d5ea"
+  },
+  "runs": [
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "A",
+      "pair": 1,
+      "run_id": "run-1aa3aebef14241f399827fae4146a95f",
+      "status": "pending",
+      "step": 1,
+      "wall_ms": 2022,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1305,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "cedde7b3bc93a2e78ab40225dbb20da7afe60633ef73240c9151988f15397267",
+      "events": 62
+    },
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "B",
+      "pair": 1,
+      "run_id": "run-e99c1a4d3fd1491d9cb14e91320ed36c",
+      "status": "pending",
+      "step": 2,
+      "wall_ms": 23519,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "confirm",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 5,
+      "llm_ms": 21371,
+      "prompt_tokens": 1582,
+      "answer_tokens": 245,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "duration_ms": 6631,
+          "load_duration_ns": 12658900,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              },
+              {
+                "type": "equipment",
+                "evidence": "гидроборт",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 1916,
+          "load_duration_ns": 10323000,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 4709,
+          "load_duration_ns": 7861500,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 5168,
+          "load_duration_ns": 9921600,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2947,
+          "load_duration_ns": 13860200,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1285,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "244c6bec255afe58f98a85b0ba8b50726f431ae89e250e490957099c5c0a4914",
+      "events": 67
+    },
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "B",
+      "pair": 2,
+      "run_id": "run-f167c0a188f4477386aa0a89443a7ac6",
+      "status": "pending",
+      "step": 3,
+      "wall_ms": 28227,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "confirm",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 5,
+      "llm_ms": 26027,
+      "prompt_tokens": 1582,
+      "answer_tokens": 245,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "duration_ms": 8277,
+          "load_duration_ns": 19321700,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              },
+              {
+                "type": "equipment",
+                "evidence": "гидроборт",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 2670,
+          "load_duration_ns": 12549800,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 6355,
+          "load_duration_ns": 17136300,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 5850,
+          "load_duration_ns": 13822600,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2875,
+          "load_duration_ns": 14856000,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1302,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "66451b441bb1f48728753ea57286363e504c68bcb63c6d7338e4f91307fdd8df",
+      "events": 67
+    },
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "A",
+      "pair": 2,
+      "run_id": "run-50e9e917d4f84e1096a7debeb61a4de2",
+      "status": "pending",
+      "step": 4,
+      "wall_ms": 2111,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1338,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "4bd96d1f3a108e00a039d352243aced032397ed5d4247cc9b2ad59a79c09fec5",
+      "events": 62
+    },
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "A",
+      "pair": 3,
+      "run_id": "run-cba0ba1e4a5643c18036676d5c8e395d",
+      "status": "pending",
+      "step": 5,
+      "wall_ms": 2208,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "correct",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "prompt_tokens": 0,
+      "answer_tokens": 0,
+      "llm_results": {},
+      "extraction": null,
+      "mcp_pairs": 17,
+      "solver_ms": 1337,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "e8bc1a42f6362aa7b27851d0bcc4c6e18dbac59365e2d44d33fd1626b51b12cd",
+      "events": 62
+    },
+    {
+      "active_ms": null,
+      "actor": "scripted_input",
+      "mode": "B",
+      "pair": 3,
+      "run_id": "run-f4c40d485fe14c5c8e5369c7c21e051b",
+      "status": "pending",
+      "step": 6,
+      "wall_ms": 25768,
+      "inputs_match": true,
+      "actions": {
+        "sales-З-08-1": "confirm",
+        "sales-З-09-1": "excel",
+        "sales-З-10-1": "excel",
+        "sales-З-11-1": "excel",
+        "sales-З-13-1": "excel"
+      },
+      "confirmed": {
+        "sales-З-08-1": {
+          "equipment": [
+            "liftgate"
+          ],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 720,
+            "start_min": 660
+          }
+        },
+        "sales-З-09-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 685,
+            "start_min": 670
+          }
+        },
+        "sales-З-10-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 850,
+            "start_min": 690
+          }
+        },
+        "sales-З-11-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        },
+        "sales-З-13-1": {
+          "equipment": [],
+          "temperature": {
+            "max_c": 6,
+            "min_c": 2
+          },
+          "window": {
+            "end_min": 990,
+            "start_min": 660
+          }
+        }
+      },
+      "changed_rows": 1,
+      "deviations": [],
+      "llm_calls": 5,
+      "llm_ms": 23512,
+      "prompt_tokens": 1582,
+      "answer_tokens": 245,
+      "llm_results": {
+        "U11": {
+          "codes": [
+            "CONFIRM_INTERSECTION"
+          ],
+          "facts": [
+            [
+              "window",
+              600,
+              720,
+              false
+            ],
+            [
+              "equipment",
+              "liftgate"
+            ]
+          ],
+          "duration_ms": 7078,
+          "load_duration_ns": 12764400,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "с 10 до 12",
+                "confidence": 1
+              },
+              {
+                "type": "equipment",
+                "evidence": "гидроборт",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U12": {
+          "codes": [
+            "AMBIGUOUS"
+          ],
+          "facts": [],
+          "duration_ms": 2374,
+          "load_duration_ns": 16291800,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "ambiguous"
+          }
+        },
+        "U13": {
+          "codes": [
+            "TIME_CONFLICT"
+          ],
+          "facts": [
+            [
+              "window",
+              960,
+              null,
+              true
+            ]
+          ],
+          "duration_ms": 5809,
+          "load_duration_ns": 10847800,
+          "response": {
+            "conditions": [
+              {
+                "type": "window",
+                "evidence": "Принимаем только после 16:00",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U14": {
+          "codes": [
+            "UNSUPPORTED_QUOTE"
+          ],
+          "facts": [],
+          "duration_ms": 5382,
+          "load_duration_ns": 9982300,
+          "response": {
+            "conditions": [
+              {
+                "type": "temperature",
+                "evidence": "+2 °C до +6 °C",
+                "confidence": 1
+              }
+            ],
+            "needs_review": false,
+            "reason": null
+          }
+        },
+        "U16": {
+          "codes": [
+            "INSTRUCTION"
+          ],
+          "facts": [],
+          "duration_ms": 2869,
+          "load_duration_ns": 13655900,
+          "response": {
+            "conditions": [],
+            "needs_review": true,
+            "reason": "instruction"
+          }
+        }
+      },
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "mcp_pairs": 17,
+      "solver_ms": 1313,
+      "accepted": 14,
+      "assigned": 13,
+      "assigned_kg": 5100,
+      "cost_kopecks": 1640000,
+      "issues": 0,
+      "semantic_input": "52b7133e2353329c19acac6d7da35da32e293f3279fbee0aa20c0cd3d0be8ca7",
+      "route_facts": "5bac3aa015dddee52b1a6002b9622b04293e6d6cee3ab9464c569a0be2744d4f",
+      "report_sha256": "3fee9dcb2049c2a70b5298754a54699ddc121a337ed87748ffbe730d1ffe6ca1",
+      "events": 67
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 1,
+      "same_inputs": true,
+      "same_routes": true,
+      "matches_control": true,
+      "comparable": true,
+      "active_delta_ms": null,
+      "wall_delta_ms": 21497
+    },
+    {
+      "pair": 2,
+      "same_inputs": true,
+      "same_routes": true,
+      "matches_control": true,
+      "comparable": true,
+      "active_delta_ms": null,
+      "wall_delta_ms": 26116
+    },
+    {
+      "pair": 3,
+      "same_inputs": true,
+      "same_routes": true,
+      "matches_control": true,
+      "comparable": true,
+      "active_delta_ms": null,
+      "wall_delta_ms": 23560
+    }
+  ],
+  "comparable_pairs": 3,
+  "active_delta_median_ms": null,
+  "wall_delta_median_ms": 23560
+}

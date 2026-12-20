@@ -1,0 +1,205 @@
+{
+  "synthetic": true,
+  "actor": "scripted_input",
+  "injected_faults": true,
+  "cases": [
+    {
+      "case": "llm_timeout",
+      "run_id": "run-8c74efcc77b942899d9134ce300e9798",
+      "expected": 70,
+      "actual": 70,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connected": 2,
+        "mcp_call_started": 17,
+        "mcp_call_finished": 17,
+        "address_review": 1,
+        "extraction_result": 14,
+        "extraction_started": 1,
+        "fallback_entered": 1,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "proposal_received": 1,
+        "validation_result": 2,
+        "report_generated": 2,
+        "operation_denied": 2,
+        "decision_cancelled": 1,
+        "plan_approval": 1
+      },
+      "status": "approved",
+      "errors": [
+        "ROLE_DENIED",
+        "NOT_OPEN"
+      ],
+      "fallback": [
+        "OLLAMA_TIMEOUT"
+      ],
+      "first_plan": 1640000,
+      "local": []
+    },
+    {
+      "case": "solver_timeout",
+      "run_id": "run-6beff1319837448b870f0f5d1fbd9f21",
+      "expected": 70,
+      "actual": 70,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connected": 2,
+        "mcp_call_started": 17,
+        "mcp_call_finished": 17,
+        "address_review": 1,
+        "extraction_result": 14,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "fallback_entered": 1,
+        "local_insertion": 1,
+        "proposal_received": 1,
+        "validation_result": 2,
+        "report_generated": 2,
+        "operation_denied": 2,
+        "decision_cancelled": 1,
+        "plan_approval": 1
+      },
+      "status": "approved",
+      "errors": [
+        "MCP_TIMEOUT",
+        "ROLE_DENIED",
+        "NOT_OPEN"
+      ],
+      "fallback": [
+        "MCP_TIMEOUT"
+      ],
+      "first_plan": 1696000,
+      "local": [
+        [
+          27,
+          false
+        ]
+      ]
+    },
+    {
+      "case": "offline",
+      "run_id": "run-40e90b8600684c9f89f286e2c0f1ff22",
+      "expected": 36,
+      "actual": 36,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connection_failed": 1,
+        "fallback_entered": 1,
+        "local_addresses": 1,
+        "address_review": 1,
+        "extraction_result": 14,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "local_insertion": 1,
+        "proposal_received": 1,
+        "validation_result": 2,
+        "report_generated": 2,
+        "operation_denied": 2,
+        "decision_cancelled": 1,
+        "plan_approval": 1
+      },
+      "status": "approved",
+      "errors": [
+        "MCP_UNAVAILABLE",
+        "ROLE_DENIED",
+        "NOT_OPEN"
+      ],
+      "fallback": [
+        "MCP_UNAVAILABLE"
+      ],
+      "first_plan": 1696000,
+      "local": [
+        [
+          27,
+          false
+        ]
+      ]
+    },
+    {
+      "case": "local",
+      "run_id": "run-60b76ffb067648f187cdaaeb771219b5",
+      "expected": 37,
+      "actual": 37,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "fallback_entered": 1,
+        "local_addresses": 1,
+        "address_review": 1,
+        "extraction_result": 14,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "local_insertion": 1,
+        "proposal_received": 1,
+        "validation_result": 4,
+        "report_generated": 3,
+        "draft_changed": 1,
+        "operation_denied": 1,
+        "plan_rejection": 1
+      },
+      "status": "rejected",
+      "errors": [
+        "M2_BLOCKED"
+      ],
+      "fallback": [
+        "LOCAL_REQUEST"
+      ],
+      "first_plan": 1696000,
+      "local": [
+        [
+          27,
+          false
+        ]
+      ]
+    },
+    {
+      "case": "wrong_reply",
+      "run_id": "run-827be0578558401690e925a82a7d328a",
+      "expected": 58,
+      "actual": 58,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connected": 2,
+        "mcp_call_started": 16,
+        "mcp_call_finished": 16,
+        "address_review": 1,
+        "extraction_result": 14,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "run_failed": 1
+      },
+      "status": "failed",
+      "errors": [
+        "RESPONSE_MISMATCH",
+        "RESPONSE_MISMATCH"
+      ],
+      "fallback": [],
+      "first_plan": null,
+      "local": []
+    },
+    {
+      "case": "invalid_import",
+      "run_id": "run-7cac6c981367470ea8e587c951426582",
+      "expected": 3,
+      "actual": 3,
+      "counts": {
+        "run_started": 1,
+        "import_result": 1,
+        "run_failed": 1
+      },
+      "status": "failed",
+      "errors": [
+        "ImportFailure",
+        "ImportFailure"
+      ],
+      "fallback": [],
+      "first_plan": null,
+      "local": []
+    }
+  ]
+}

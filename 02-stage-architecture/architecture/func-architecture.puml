@@ -1,0 +1,130 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam dpi 130
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam wrapWidth 450
+skinparam defaultTextAlignment center
+skinparam nodesep 40
+skinparam ranksep 46
+hide stereotype
+<style>
+  root {
+    FontSize 15
+    FontColor #15324B
+    LineColor #56738C
+    LineThickness 1.25
+    BackgroundColor #FFFFFF
+    RoundCorner 10
+  }
+  rectangle {
+    BackgroundColor #F0F6FB
+  }
+  component {
+    BackgroundColor #F0F6FB
+  }
+  node {
+    BackgroundColor #F0F6FB
+  }
+  title {
+    FontColor #122D48
+    FontSize 21
+    FontStyle bold
+    HorizontalAlignment center
+    LineColor transparent
+    BackgroundColor transparent
+    Margin 16
+  }
+  arrow {
+    FontColor #264962
+    FontSize 14
+    LineColor #41657D
+    LineThickness 1.3
+  }
+  package {
+    BackgroundColor #F8FAFC
+    LineColor #A5B8C6
+    FontColor #254963
+    FontSize 16
+    FontStyle bold
+  }
+  .outer {
+    BackgroundColor #FFFFFF
+    LineColor #96AEC1
+  }
+  .app {
+    BackgroundColor #F0F6FB
+    LineColor #56738C
+  }
+  .source {
+    BackgroundColor #F6F7F9
+    LineColor #8094A4
+  }
+  .data {
+    BackgroundColor #E1EEF9
+    LineColor #3872A2
+  }
+  .ai {
+    BackgroundColor #E3F5F1
+    LineColor #168276
+    FontColor #10544D
+  }
+  .gate {
+    BackgroundColor #FFF2DA
+    LineColor #B4802B
+    FontColor #674713
+  }
+</style>
+title 02   /   Функциональная архитектура   ·   Модульный монолит и AI-VRP
+
+package "AI-VRP   /   Изолированный сервис" as ai {
+  component "**Google OR-Tools**\nrouting_solve" as solver <<ai>>
+  component "**MCP-клиент**\nВызовы инструментов" as client <<ai>>
+  component "**Harness**\nУправление задачей\nи проверка данных" as ctrl <<ai>>
+  component "**Адаптер LLM**\nИзвлечение условий" as llm <<ai>>
+  solver <-> client
+  ctrl <-> client
+  ctrl <-> llm : только текст и условия
+}
+component "**Адаптер геокодера**\ngeocode_address" as geo <<source>>
+geo <-> client
+
+package "ИУС" as core <<outer>> {
+  package "М1   ·   Заявки и подготовка плана" as m1 {
+    component "**Импорт Excel**\nМенеджер по планированию,\nпроверка строк" as xls <<app>>
+    component "**Редактор плана**\nСвои ТС, смены,\nусловия ТК и черновик" as draft <<app>>
+    component "**Резервная эвристика**\nВставка визитов\nпри отказе AI-VRP" as fallback <<gate>>
+    xls -> draft
+    draft <-> fallback
+    component "**Отчёт AI-04**\nПо данным решателя и М2" as report <<gate>>
+    draft --> report
+  }
+  package "М2   ·   Проверка и выдача" as m2 {
+    component "**Проверка на сервере**\n≤ 14 точек: свои ТС и водитель за день,\nТК — по рейсу\nМасса, габариты, температура,\nокна, объём, свои смены" as rules <<gate>>
+    component "**Утверждение**\nМенеджер по\nпланированию" as approve <<app>>
+    component "**Выдача заданий**\nМенеджер по\nтранспорту" as issue <<app>>
+    rules -> approve
+    approve -> issue : отдельная команда\nменеджера
+  }
+  package "М3   ·   Диспетчирование" as m3 {
+    component "**Исполнение**\nСтатусы своих рейсов,\nответы ТК через менеджера,\nперенос остатка" as track <<app>>
+    component "**Документы**\nПроверка и закрытие" as docs <<app>>
+    track -> docs
+  }
+  package "М4   ·   Учёт и отчётность" as m4 {
+    component "**Эксплуатация ТС**\nПутевые листы, ГСМ,\nТО, ремонт и простои" as fleet <<app>>
+    component "**Импорт сведений бухгалтерии**\nВерсии, сверка" as billing <<app>>
+    component "**Четыре отчёта**\nЗапрос менеджера\nили руководителя" as reports <<app>>
+    fleet -> reports
+    reports <- billing
+  }
+  m1 <--> m2 : проверка версии /\nвозврат при отказе ТК
+  m2 --> m3 : выданное задание
+  m3 -up-> m1 : остаток
+  m3 --> m4 : данные исполнения
+  m1 <--> m4 : заказы /\nпростои
+}
+ai <--> m1 : условия / planning_snapshot_get /\nпредложение
+
+client ..> billing :  settlements_read\n только чтение
+@enduml

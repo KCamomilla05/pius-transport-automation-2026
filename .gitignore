@@ -1,0 +1,14 @@
+# Локальные окружения и служебные файлы
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+~$*
+# Локальные входы и исполнение MVP
+02-stage-architecture/prototype-harness/data/*.xlsx
+02-stage-architecture/prototype-harness/data/fleet_and_matrix.json
+02-stage-architecture/prototype-harness/logs/
+02-stage-architecture/prototype-harness/runs/

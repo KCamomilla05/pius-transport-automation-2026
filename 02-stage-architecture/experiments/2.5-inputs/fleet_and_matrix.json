@@ -1,0 +1,1082 @@
+{
+  "planning_date": "2026-12-16",
+  "scope": "P1",
+  "tariff_version": "TARIFF-01",
+  "resources": [
+    {
+      "warehouse_id": "WH-01",
+      "capacity_kg": 3000,
+      "capacity_l": 18000,
+      "max_dimensions": {
+        "length_mm": 3000,
+        "width_mm": 2000,
+        "height_mm": 2200
+      },
+      "temperature_c": 4,
+      "allowed_cargo_group": "chilled",
+      "resource_id": "T-01",
+      "trip_id": "R-42",
+      "kind": "own",
+      "vehicle_id": "T-01",
+      "driver_id": "V-01",
+      "carrier_id": null,
+      "availability": {
+        "start_min": 660,
+        "end_min": 1020
+      },
+      "equipment": [
+        "liftgate",
+        "refrigerator"
+      ],
+      "fixed_cost_kopecks": 450000,
+      "per_meter_kopecks": 10
+    },
+    {
+      "warehouse_id": "WH-01",
+      "capacity_kg": 3000,
+      "capacity_l": 18000,
+      "max_dimensions": {
+        "length_mm": 3000,
+        "width_mm": 2000,
+        "height_mm": 2200
+      },
+      "temperature_c": 4,
+      "allowed_cargo_group": "chilled",
+      "resource_id": "TK-03",
+      "trip_id": "R-43",
+      "kind": "carrier",
+      "vehicle_id": null,
+      "driver_id": null,
+      "carrier_id": "TK-03",
+      "availability": {
+        "start_min": 660,
+        "end_min": 1020
+      },
+      "equipment": [
+        "refrigerator"
+      ],
+      "fixed_cost_kopecks": 542000,
+      "per_meter_kopecks": 10
+    }
+  ],
+  "existing_trips": [
+    {
+      "trip_id": "R-41",
+      "status": "planned",
+      "vehicle_id": "T-01",
+      "driver_id": "V-01",
+      "carrier_id": null,
+      "position_ids": [
+        "supply-З-01-1",
+        "supply-З-02-1",
+        "supply-З-03-1",
+        "supply-З-04-1",
+        "supply-З-05-1",
+        "supply-З-06-1",
+        "supply-З-07-1"
+      ],
+      "city_visits": 8,
+      "visits": [
+        {
+          "location_id": "K1",
+          "arrival_min": 475,
+          "departure_min": 480,
+          "pickup_position_ids": [
+            "supply-З-01-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K2",
+          "arrival_min": 500,
+          "departure_min": 505,
+          "pickup_position_ids": [
+            "supply-З-02-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K3",
+          "arrival_min": 525,
+          "departure_min": 530,
+          "pickup_position_ids": [
+            "supply-З-03-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K4",
+          "arrival_min": 550,
+          "departure_min": 555,
+          "pickup_position_ids": [
+            "supply-З-04-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K5",
+          "arrival_min": 575,
+          "departure_min": 580,
+          "pickup_position_ids": [
+            "supply-З-05-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K6",
+          "arrival_min": 600,
+          "departure_min": 605,
+          "pickup_position_ids": [
+            "supply-З-06-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "K7",
+          "arrival_min": 625,
+          "departure_min": 630,
+          "pickup_position_ids": [
+            "supply-З-07-1"
+          ],
+          "delivery_position_ids": [],
+          "city_visit": true
+        },
+        {
+          "location_id": "WH-01",
+          "arrival_min": 650,
+          "departure_min": 660,
+          "pickup_position_ids": [],
+          "delivery_position_ids": [
+            "supply-З-01-1",
+            "supply-З-02-1",
+            "supply-З-03-1",
+            "supply-З-04-1",
+            "supply-З-05-1",
+            "supply-З-06-1",
+            "supply-З-07-1"
+          ],
+          "city_visit": true
+        }
+      ],
+      "start_min": 470,
+      "end_min": 660,
+      "cost_kopecks": 480000,
+      "peak_mass_kg": 2100,
+      "peak_volume_l": 7000
+    }
+  ],
+  "matrix": {
+    "version": "DM-16",
+    "node_ids": [
+      "WH-01",
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5",
+      "K6",
+      "K7",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H1",
+      "H2"
+    ],
+    "distance_m": [
+      [
+        0,
+        700,
+        1000,
+        1300,
+        1600,
+        1900,
+        2200,
+        2500,
+        2000,
+        3000,
+        4500,
+        1600,
+        2800,
+        3900,
+        5800,
+        7400,
+        8200
+      ],
+      [
+        700,
+        0,
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        3100,
+        4600,
+        1500,
+        2700,
+        3800,
+        5100,
+        6700,
+        7500
+      ],
+      [
+        1000,
+        300,
+        0,
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2800,
+        4300,
+        1800,
+        3000,
+        4100,
+        4800,
+        6400,
+        7200
+      ],
+      [
+        1300,
+        600,
+        300,
+        0,
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        2500,
+        4000,
+        2100,
+        3300,
+        4400,
+        4500,
+        6100,
+        6900
+      ],
+      [
+        1600,
+        900,
+        600,
+        300,
+        0,
+        300,
+        600,
+        900,
+        1200,
+        2200,
+        3700,
+        2400,
+        3600,
+        4700,
+        4200,
+        5800,
+        6600
+      ],
+      [
+        1900,
+        1200,
+        900,
+        600,
+        300,
+        0,
+        300,
+        600,
+        900,
+        1900,
+        3400,
+        2700,
+        3900,
+        5000,
+        3900,
+        5500,
+        6300
+      ],
+      [
+        2200,
+        1500,
+        1200,
+        900,
+        600,
+        300,
+        0,
+        300,
+        600,
+        1600,
+        3100,
+        3000,
+        4200,
+        5300,
+        3600,
+        5200,
+        6000
+      ],
+      [
+        2500,
+        1800,
+        1500,
+        1200,
+        900,
+        600,
+        300,
+        0,
+        500,
+        1300,
+        2800,
+        3300,
+        4500,
+        5600,
+        3300,
+        4900,
+        5700
+      ],
+      [
+        2000,
+        2100,
+        1800,
+        1500,
+        1200,
+        900,
+        600,
+        500,
+        0,
+        1000,
+        2500,
+        3600,
+        4800,
+        5900,
+        3800,
+        5400,
+        6200
+      ],
+      [
+        3000,
+        3100,
+        2800,
+        2500,
+        2200,
+        1900,
+        1600,
+        1300,
+        1000,
+        0,
+        1500,
+        4600,
+        5800,
+        6900,
+        2800,
+        4400,
+        5200
+      ],
+      [
+        4500,
+        4600,
+        4300,
+        4000,
+        3700,
+        3400,
+        3100,
+        2800,
+        2500,
+        1500,
+        0,
+        6100,
+        7300,
+        8400,
+        1300,
+        2900,
+        3700
+      ],
+      [
+        1600,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000,
+        3300,
+        3600,
+        4600,
+        6100,
+        0,
+        1200,
+        2300,
+        5800,
+        7200,
+        6600
+      ],
+      [
+        2800,
+        2700,
+        3000,
+        3300,
+        3600,
+        3900,
+        4200,
+        4500,
+        4800,
+        5800,
+        7300,
+        1200,
+        0,
+        1100,
+        7000,
+        8400,
+        7600
+      ],
+      [
+        3900,
+        3800,
+        4100,
+        4400,
+        4700,
+        5000,
+        5300,
+        5600,
+        5900,
+        6900,
+        8400,
+        2300,
+        1100,
+        0,
+        8100,
+        9500,
+        8700
+      ],
+      [
+        5800,
+        5100,
+        4800,
+        4500,
+        4200,
+        3900,
+        3600,
+        3300,
+        3800,
+        2800,
+        1300,
+        5800,
+        7000,
+        8100,
+        0,
+        1600,
+        2400
+      ],
+      [
+        7400,
+        6700,
+        6400,
+        6100,
+        5800,
+        5500,
+        5200,
+        4900,
+        5400,
+        4400,
+        2900,
+        7200,
+        8400,
+        9500,
+        1600,
+        0,
+        800
+      ],
+      [
+        8200,
+        7500,
+        7200,
+        6900,
+        6600,
+        6300,
+        6000,
+        5700,
+        6200,
+        5200,
+        3700,
+        6600,
+        7600,
+        8700,
+        2400,
+        800,
+        0
+      ]
+    ],
+    "time_min": [
+      [
+        0,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5,
+        5,
+        4,
+        6,
+        9,
+        4,
+        6,
+        8,
+        12,
+        15,
+        17
+      ],
+      [
+        2,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        5,
+        7,
+        10,
+        3,
+        6,
+        8,
+        11,
+        14,
+        15
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        6,
+        9,
+        4,
+        6,
+        9,
+        10,
+        13,
+        15
+      ],
+      [
+        3,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        5,
+        8,
+        5,
+        7,
+        9,
+        9,
+        13,
+        14
+      ],
+      [
+        4,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        3,
+        5,
+        8,
+        5,
+        8,
+        10,
+        9,
+        12,
+        14
+      ],
+      [
+        4,
+        3,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        4,
+        7,
+        6,
+        8,
+        10,
+        8,
+        11,
+        13
+      ],
+      [
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        4,
+        7,
+        6,
+        9,
+        11,
+        8,
+        11,
+        12
+      ],
+      [
+        5,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        0,
+        1,
+        3,
+        6,
+        7,
+        9,
+        12,
+        7,
+        10,
+        12
+      ],
+      [
+        4,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        0,
+        2,
+        5,
+        8,
+        10,
+        12,
+        8,
+        11,
+        13
+      ],
+      [
+        6,
+        7,
+        6,
+        5,
+        5,
+        4,
+        4,
+        3,
+        2,
+        0,
+        3,
+        10,
+        12,
+        14,
+        6,
+        9,
+        11
+      ],
+      [
+        9,
+        10,
+        9,
+        8,
+        8,
+        7,
+        7,
+        6,
+        5,
+        3,
+        0,
+        13,
+        15,
+        17,
+        3,
+        6,
+        8
+      ],
+      [
+        4,
+        3,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        8,
+        10,
+        13,
+        0,
+        3,
+        5,
+        12,
+        15,
+        14
+      ],
+      [
+        6,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9,
+        9,
+        10,
+        12,
+        15,
+        3,
+        0,
+        3,
+        14,
+        17,
+        16
+      ],
+      [
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11,
+        12,
+        12,
+        14,
+        17,
+        5,
+        3,
+        0,
+        17,
+        19,
+        18
+      ],
+      [
+        12,
+        11,
+        10,
+        9,
+        9,
+        8,
+        8,
+        7,
+        8,
+        6,
+        3,
+        12,
+        14,
+        17,
+        0,
+        4,
+        5
+      ],
+      [
+        15,
+        14,
+        13,
+        13,
+        12,
+        11,
+        11,
+        10,
+        11,
+        9,
+        6,
+        15,
+        17,
+        19,
+        4,
+        0,
+        2
+      ],
+      [
+        17,
+        15,
+        15,
+        14,
+        14,
+        13,
+        12,
+        12,
+        13,
+        11,
+        8,
+        14,
+        16,
+        18,
+        5,
+        2,
+        0
+      ]
+    ]
+  },
+  "geocodes": [
+    {
+      "address": "ул. Учебная, K1",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K1",
+          "display_address": "ул. Учебная, K1",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37624200,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K2",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K2",
+          "display_address": "ул. Учебная, K2",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37628400,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K3",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K3",
+          "display_address": "ул. Учебная, K3",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37632600,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K4",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K4",
+          "display_address": "ул. Учебная, K4",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37636800,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K5",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K5",
+          "display_address": "ул. Учебная, K5",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37641000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K6",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K6",
+          "display_address": "ул. Учебная, K6",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37645200,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, K7",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "K7",
+          "display_address": "ул. Учебная, K7",
+          "latitude_e6": 55753600,
+          "longitude_e6": 37649400,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, A",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "A",
+          "display_address": "ул. Учебная, A",
+          "latitude_e6": 55750000,
+          "longitude_e6": 37648000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, B",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "B",
+          "display_address": "ул. Учебная, B",
+          "latitude_e6": 55750000,
+          "longitude_e6": 37662000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, C",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "C",
+          "display_address": "ул. Учебная, C",
+          "latitude_e6": 55750000,
+          "longitude_e6": 37683000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, D",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "D",
+          "display_address": "ул. Учебная, D",
+          "latitude_e6": 55764400,
+          "longitude_e6": 37620000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, E",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "E",
+          "display_address": "ул. Учебная, E",
+          "latitude_e6": 55775200,
+          "longitude_e6": 37620000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, F",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "F",
+          "display_address": "ул. Учебная, F",
+          "latitude_e6": 55785100,
+          "longitude_e6": 37620000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Учебная, G",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "G",
+          "display_address": "ул. Учебная, G",
+          "latitude_e6": 55757200,
+          "longitude_e6": 37690000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "address": "ул. Центральная, 18",
+      "locality": "Учебный город",
+      "candidates": [
+        {
+          "location_id": "H1",
+          "display_address": "ул. Центральная, 18, корпус 1",
+          "latitude_e6": 55758100,
+          "longitude_e6": 37711000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        },
+        {
+          "location_id": "H2",
+          "display_address": "ул. Центральная, 18, корпус 2",
+          "latitude_e6": 55765300,
+          "longitude_e6": 37711000,
+          "accuracy_m": 25,
+          "source": "synthetic_fixture",
+          "checked_date": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "iteration": "2.4",
+  "synthetic": true,
+  "actor": "scripted_input",
+  "cases": [
+    {
+      "mode": "hybrid",
+      "run_id": "run-c8982f1b81f84f1eb56435a89f82491e",
+      "events": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connected": 2,
+        "mcp_call_started": 17,
+        "mcp_call_finished": 17,
+        "address_review": 1,
+        "extraction_result": 14,
+        "extraction_started": 5,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "proposal_received": 1,
+        "validation_result": 2,
+        "report_generated": 2,
+        "decision_cancelled": 1,
+        "plan_approval": 1
+      },
+      "tools": {
+        "geocode_address": 15,
+        "planning_snapshot_get": 1,
+        "routing_solve": 1
+      },
+      "llm_duration_ms": [
+        6802,
+        1983,
+        4740,
+        4499,
+        2443
+      ],
+      "solver_ms": 1540,
+      "validation_and_reports": [
+        {
+          "version": 1,
+          "status": "pending",
+          "sha256": "6a58706635db4ddd69d5f8da0054b2f401d0b7d9f4b39e58e843d04fd36a9e9e",
+          "bytes": 4567,
+          "valid": true,
+          "issues": [],
+          "counters": [
+            {
+              "resource_type": "carrier_trip",
+              "resource_id": "R-43",
+              "prior": 0,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "driver",
+              "resource_id": "V-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "vehicle",
+              "resource_id": "T-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "status": "approved",
+          "sha256": "a080239579e89ee6e2c40f7e11093b80005744af6dc41f3d4d33395408048db3",
+          "bytes": 4558,
+          "valid": true,
+          "issues": [],
+          "counters": [
+            {
+              "resource_type": "carrier_trip",
+              "resource_id": "R-43",
+              "prior": 0,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "driver",
+              "resource_id": "V-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "vehicle",
+              "resource_id": "T-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "actor": "scripted_input",
+        "decided_at": "2026-12-19T23:37:02.903+00:00",
+        "draft_version": 1,
+        "plan_sha256": "a65c4985f8eb393a9a8ed7c52efc2425d7c099db44320c3a33436e85fc473a26",
+        "proposal_id": "P-45c114e636e041d3bdd80a8cdb0740b5",
+        "reason": null,
+        "report_sha256": "a080239579e89ee6e2c40f7e11093b80005744af6dc41f3d4d33395408048db3",
+        "reviewed_sha256": "6a58706635db4ddd69d5f8da0054b2f401d0b7d9f4b39e58e843d04fd36a9e9e",
+        "role": "planning_manager",
+        "sent": 0,
+        "snapshot_id": "S-c8982f1b81f84f1eb56435a89f82491e",
+        "snapshot_sha256": "0f763bd370ab81a1db2efe57be2705c80ced0c72bfb3f023cec27660bcb22fba",
+        "snapshot_version": 1,
+        "status": "approved",
+        "template": "AI-04/1.0",
+        "ticket": "64a548278daeeb803dbc8296cb18cb9fc01ee58c3b50dd75702ec597d378f908"
+      }
+    },
+    {
+      "mode": "manual",
+      "run_id": "run-70fda5de1367407cbe7131ea33470762",
+      "events": {
+        "run_started": 1,
+        "import_result": 1,
+        "mcp_connected": 2,
+        "mcp_call_started": 17,
+        "mcp_call_finished": 17,
+        "address_review": 1,
+        "extraction_result": 14,
+        "condition_review": 5,
+        "snapshot_created": 1,
+        "proposal_received": 1,
+        "validation_result": 3,
+        "report_generated": 3,
+        "decision_cancelled": 1,
+        "draft_changed": 1,
+        "plan_rejection": 1
+      },
+      "tools": {
+        "geocode_address": 15,
+        "planning_snapshot_get": 1,
+        "routing_solve": 1
+      },
+      "llm_duration_ms": [],
+      "solver_ms": 1292,
+      "validation_and_reports": [
+        {
+          "version": 1,
+          "status": "pending",
+          "sha256": "20537b59c7a0506536a501f1c919d06d86bf7f276db6f12c851dfc54f4b682b4",
+          "bytes": 4567,
+          "valid": true,
+          "issues": [],
+          "counters": [
+            {
+              "resource_type": "carrier_trip",
+              "resource_id": "R-43",
+              "prior": 0,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "driver",
+              "resource_id": "V-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            },
+            {
+              "resource_type": "vehicle",
+              "resource_id": "T-01",
+              "prior": 8,
+              "added": 4,
+              "limit": 14
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "status": "blocked",
+          "sha256": "a3ff61d54ee87a0afd40e4567822f65a4ece309f8aba77245ba2031b5e7ef6bd",
+          "bytes": 3858,
+          "valid": false,
+          "issues": [
+            {
+              "code": "VISITS",
+              "subject": "driver · V-01",
+              "actual": "15",
+              "expected": "14",
+              "unit": "точек"
+            },
+            {
+              "code": "VISITS",
+              "subject": "vehicle · T-01",
+              "actual": "15",
+              "expected": "14",
+              "unit": "точек"
+            }
+          ],
+          "counters": [
+            {
+              "resource_type": "driver",
+              "resource_id": "V-01",
+              "prior": 8,
+              "added": 7,
+              "limit": 14
+            },
+            {
+              "resource_type": "vehicle",
+              "resource_id": "T-01",
+              "prior": 8,
+              "added": 7,
+              "limit": 14
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "status": "rejected",
+          "sha256": "eddfdf3362b498c16361fc180ea07585e4e66dd540a2f7089c8267ff638e9d54",
+          "bytes": 3827,
+          "valid": false,
+          "issues": [
+            {
+              "code": "VISITS",
+              "subject": "driver · V-01",
+              "actual": "15",
+              "expected": "14",
+              "unit": "точек"
+            },
+            {
+              "code": "VISITS",
+              "subject": "vehicle · T-01",
+              "actual": "15",
+              "expected": "14",
+              "unit": "точек"
+            }
+          ],
+          "counters": [
+            {
+              "resource_type": "driver",
+              "resource_id": "V-01",
+              "prior": 8,
+              "added": 7,
+              "limit": 14
+            },
+            {
+              "resource_type": "vehicle",
+              "resource_id": "T-01",
+              "prior": 8,
+              "added": 7,
+              "limit": 14
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "actor": "scripted_input",
+        "decided_at": "2026-12-19T23:37:06.504+00:00",
+        "draft_version": 2,
+        "plan_sha256": "8c8d829d5ab110210ca3b33bcd0c2c66d9d0de30ccf3c01927e9888a4a108599",
+        "proposal_id": "P-0d337c02965e4f449a912abf1986fee4",
+        "reason": "Учебная проверка превышения лимита",
+        "report_sha256": "eddfdf3362b498c16361fc180ea07585e4e66dd540a2f7089c8267ff638e9d54",
+        "reviewed_sha256": "a3ff61d54ee87a0afd40e4567822f65a4ece309f8aba77245ba2031b5e7ef6bd",
+        "role": "planning_manager",
+        "sent": 0,
+        "snapshot_id": "S-70fda5de1367407cbe7131ea33470762",
+        "snapshot_sha256": "d200596b17be664ebd8ae0e04d2bcf1ba874dac8454ab9e81cbf01f30d9cd872",
+        "snapshot_version": 1,
+        "status": "rejected",
+        "template": "AI-04/1.0",
+        "ticket": "8005baa874a4a29e42acce7084f44a9b328c7b0c20416d37287685a11d6258e4"
+      }
+    }
+  ]
+}
